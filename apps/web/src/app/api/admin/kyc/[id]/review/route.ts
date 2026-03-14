@@ -45,76 +45,77 @@ export async function POST(
     return NextResponse.json({ error: 'Invalid action' }, { status: 400 })
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const adminClient = createAdminClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { auth: { autoRefreshToken: false, persistSession: false } }
-  )
+  ) as { from: (table: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any
 
   const now = new Date().toISOString()
 
   if (action === 'approve') {
     // Update submission to approved — DB trigger will auto-set is_kyc_verified=TRUE
-    const { data, error } = await (adminClient
+    const { data, error } = await adminClient
       .from('kyc_submissions')
       .update({
-        status: 'approved' as string,
+        status: 'approved',
         reviewed_at: now,
         reviewed_by: user.id,
-        admin_notes: notes || null,
-      } as Record<string, unknown>)
+        admin_notes: notes ?? null,
+      })
       .eq('id', id)
       .select()
-      .single() as unknown as Promise<{ data: KycSubmission | null, error: { message: string } | null }>)
+      .single() as { data: KycSubmission | null, error: { message: string } | null }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     return NextResponse.json({ success: true, submission: data })
   }
 
   if (action === 'reject') {
-    const { data, error } = await (adminClient
+    const { data, error } = await adminClient
       .from('kyc_submissions')
       .update({
-        status: 'rejected' as string,
+        status: 'rejected',
         reviewed_at: now,
         reviewed_by: user.id,
-        admin_notes: notes || null,
-      } as Record<string, unknown>)
+        admin_notes: notes ?? null,
+      })
       .eq('id', id)
       .select()
-      .single() as unknown as Promise<{ data: KycSubmission | null, error: { message: string } | null }>)
+      .single() as { data: KycSubmission | null, error: { message: string } | null }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     return NextResponse.json({ success: true, submission: data })
   }
 
   if (action === 'request_more_info') {
-    const { data, error } = await (adminClient
+    const { data, error } = await adminClient
       .from('kyc_submissions')
       .update({
-        status: 'more_info_requested' as string,
+        status: 'more_info_requested',
         reviewed_at: now,
         reviewed_by: user.id,
-        admin_notes: notes || null,
-        admin_checklist: checklist || [],
-      } as Record<string, unknown>)
+        admin_notes: notes ?? null,
+        admin_checklist: checklist ?? [],
+      })
       .eq('id', id)
       .select()
-      .single() as unknown as Promise<{ data: KycSubmission | null, error: { message: string } | null }>)
+      .single() as { data: KycSubmission | null, error: { message: string } | null }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
     // Flag specific documents
     if (flagged_documents && flagged_documents.length > 0) {
       for (const flagged of flagged_documents) {
-        await (adminClient
+        await adminClient
           .from('kyc_documents')
           .update({
             is_flagged: true,
             flag_reason: flagged.flag_reason,
-          } as Record<string, unknown>)
+          })
           .eq('submission_id', id)
-          .eq('document_type', flagged.document_type) as unknown as Promise<unknown>)
+          .eq('document_type', flagged.document_type)
       }
     }
 
