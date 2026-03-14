@@ -14,7 +14,7 @@
 
 > **Note:** FREE-02 (portfolio media uploads — images, PDFs, links) is deferred to Phase 3. User decision confirmed in 01-CONTEXT.md: Phase 1 captures text-based profile fields plus avatar/logo file uploads only.
 
-**Plans:** 4/6 plans executed
+**Plans:** 5/6 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md — Turborepo monorepo scaffold + Next.js 14 app with FreelanceHub design tokens

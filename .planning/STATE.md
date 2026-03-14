@@ -44,6 +44,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 01-02 | Used @supabase/ssr for Next.js App Router SSR cookie-based session handling |
 | 2026-03-14 | 01-02 | Avatars bucket public for reads — profile images meant to be publicly accessible via CDN |
 | 2026-03-14 | 01-02 | Auth trigger defaults role to freelancer — most signups will be freelancers, role set via raw_user_meta_data |
+| 2026-03-14 | 01-03 | remember-me uses client-side fh_remember cookie (7d/30d) — Supabase session length set in dashboard, cookie communicates preference |
+| 2026-03-14 | 01-03 | ResetPasswordForm dual-mode via prop — single component handles request and confirm flows |
 | 2026-03-14 | 01-04 | Company name hidden on /companies/[slug] — semi-anonymous by design to prevent off-platform hiring |
 | 2026-03-14 | 01-04 | Company logo stored at {user_id}/company-logo.{ext} in avatars bucket via admin client server-side upload |
 | 2026-03-14 | 01-05 | Country hardcoded to Algeria (non-editable) — FreelanceHub Phase 1 serves Algerian freelancers only |
@@ -59,6 +61,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 |------------|----------|-------|-------|
 | 01-01 | 22min | 2 | 21 |
 | 01-02 | 6min | 2 | 10 |
+| 01-03 | 14min | 2 | 17 |
 | 01-04 | 15min | 2 | 7 |
 | 01-05 | 8min | 2 | 7 |
 
@@ -72,8 +75,8 @@ Execute Plan 06: `01-06-PLAN.md` — Company profile feature (final plan in Phas
 
 ## Last Session
 
-**Stopped at:** Completed 01-04-PLAN.md (company profile form, logo upload, public semi-anonymous profile)
-**Timestamp:** 2026-03-14T17:17:56Z
+**Stopped at:** Completed 01-03-PLAN.md (Auth UI — homepage, signup pages, login, email verification, password reset)
+**Timestamp:** 2026-03-14T17:23:33Z
 
 ---
 *State initialized: 2026-03-14*

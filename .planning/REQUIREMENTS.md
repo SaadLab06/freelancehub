@@ -162,7 +162,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 to AUTH-05 | Phase 1 | Pending |
+| AUTH-01 to AUTH-05 | Phase 1 | Complete |
 | COMP-01 to COMP-02, FREE-01 to FREE-04 | Phase 1 | Pending |
 | KYC-01 to KYC-07 | Phase 2 | Pending |
 | JOBS-01 to JOBS-06, SRCH-01 to SRCH-04 | Phase 3 | Pending |
