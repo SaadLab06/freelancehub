@@ -13,8 +13,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Milestone:** M1 — MVP Build
 **Phase:** 2 of 8 — In Progress
-**Current Plan:** 02-03 complete (Plan 3 of ~6)
-**Overall progress:** █████░░░░░ 22%
+**Current Plan:** 02-04 complete (Plan 4 of 5)
+**Overall progress:** ██████░░░░ 28%
 
 ---
 
@@ -62,6 +62,9 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 02-02 | Dashboard KYC card is inline in dashboard/page.tsx — will be extracted to KycStatusCard.tsx in Plan 02-04 |
 | 2026-03-14 | 02-03 | Untyped admin client (no Database generic) bypasses Supabase Update type inference returning never |
 | 2026-03-14 | 02-03 | Admin redirects to /admin/kyc when visiting /company/* or /freelancer/* — role-aware cross-path redirects |
+| 2026-03-14 | 02-04 | Resend SDK with graceful RESEND_API_KEY fallback — email send skipped with console.warn when key not set |
+| 2026-03-14 | 02-04 | KYC gate uses browse-freely approach — subtle amber banner + disabled apply button, no modal/session-blocking per user decision |
+| 2026-03-14 | 02-04 | KycStatusCard extracted from inline dashboard/page.tsx to standalone component with submission + documents props |
 
 ---
 
@@ -78,17 +81,18 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 02-01 | 2min | 2 | 3 |
 | 02-02 | 8min | 2 | 6 |
 | 02-03 | 8min | 2 | 8 |
+| 02-04 | 5min | 2 | 8 |
 
 ## Next Step
 
-Continue Phase 2: KYC System — execute Plan 04 (verification gates on job application flow).
+Continue Phase 2: KYC System — execute Plan 05 (phase completion verification).
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 02-03-PLAN.md (Admin KYC review queue, card grid, document viewer, approve/reject/request-more-info)
-**Timestamp:** 2026-03-14T20:56:30Z
+**Stopped at:** Completed 02-04-PLAN.md (KYC notifications, dashboard status card, job listings KYC gate)
+**Timestamp:** 2026-03-14T21:11:59Z
 
 ---
 *State initialized: 2026-03-14*
