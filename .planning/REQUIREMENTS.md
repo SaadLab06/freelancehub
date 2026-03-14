@@ -15,7 +15,7 @@
 
 ### Company Profile
 
-- [ ] **COMP-01**: Company can complete profile (name, SIRET number, industry, description, logo)
+- [x] **COMP-01**: Company can complete profile (name, SIRET number, industry, description, logo)
 - [ ] **COMP-02**: Company profile is publicly visible at `/companies/[slug]`
 - [ ] **COMP-03**: Company can post a job offer (fixed-price, hourly, or monthly salary type)
 - [ ] **COMP-04**: Company can edit and close job postings
@@ -23,7 +23,7 @@
 
 ### Freelancer Profile
 
-- [ ] **FREE-01**: Freelancer can complete profile (name, country, skills, hourly rate, bio, portfolio)
+- [x] **FREE-01**: Freelancer can complete profile (name, country, skills, hourly rate, bio, portfolio)
 - [ ] **FREE-02**: Freelancer can upload portfolio samples (images, PDFs, links)
 - [ ] **FREE-03**: Freelancer profile is publicly visible at `/freelancers/[username]` (only if KYC verified)
 - [ ] **FREE-04**: Freelancer can set availability status (available / not available)
