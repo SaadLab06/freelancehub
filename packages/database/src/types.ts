@@ -53,8 +53,21 @@ export interface Database {
   public: {
     Tables: {
       users: { Row: User; Insert: Omit<User, 'created_at' | 'updated_at'>; Update: Partial<User> }
-      company_profiles: { Row: CompanyProfile; Insert: Omit<CompanyProfile, 'id' | 'created_at' | 'updated_at'>; Update: Partial<CompanyProfile> }
-      freelancer_profiles: { Row: FreelancerProfile; Insert: Omit<FreelancerProfile, 'id' | 'created_at' | 'updated_at'>; Update: Partial<FreelancerProfile> }
+      company_profiles: {
+        Row: CompanyProfile
+        Insert: Omit<CompanyProfile, 'id' | 'created_at' | 'updated_at' | 'job_postings_count' | 'hires_count'> & {
+          job_postings_count?: number
+          hires_count?: number
+        }
+        Update: Partial<CompanyProfile>
+      }
+      freelancer_profiles: {
+        Row: FreelancerProfile
+        Insert: Omit<FreelancerProfile, 'id' | 'created_at' | 'updated_at' | 'is_kyc_verified'> & {
+          is_kyc_verified?: boolean
+        }
+        Update: Partial<FreelancerProfile>
+      }
       skills: { Row: Skill; Insert: Omit<Skill, 'id'>; Update: Partial<Skill> }
     }
   }
