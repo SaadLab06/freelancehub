@@ -27,11 +27,11 @@ export async function updateSession(request: NextRequest) {
   // Protected routes: company and freelancer dashboards
   const isProtectedCompany = request.nextUrl.pathname.startsWith('/company')
   const isProtectedFreelancer = request.nextUrl.pathname.startsWith('/freelancer')
-  const isAuthPage = request.nextUrl.pathname.startsWith('/auth')
+  const isAuthPage = /^\/(login|signup|verify-email|reset-password|logout)/.test(request.nextUrl.pathname)
 
   if ((isProtectedCompany || isProtectedFreelancer) && !user) {
     const url = request.nextUrl.clone()
-    url.pathname = '/auth/login'
+    url.pathname = '/login'
     return NextResponse.redirect(url)
   }
 
