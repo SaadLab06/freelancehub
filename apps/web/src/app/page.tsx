@@ -14,7 +14,7 @@ export default function HomePage() {
             <Link href="/login" className="text-sm font-medium text-neutral-600 hover:text-secondary transition-colors">
               Sign In
             </Link>
-            <Link href="/auth/signup/company">
+            <Link href="/signup/company">
               <Button size="sm">Post a Job</Button>
             </Link>
           </div>
@@ -33,13 +33,13 @@ export default function HomePage() {
 
           {/* Dual CTA — the core entry point to the two-role system */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/auth/signup/company">
+            <Link href="/signup/company">
               <button className="px-8 py-4 bg-white text-secondary font-bold rounded-lg text-lg hover:bg-neutral-100 transition-colors shadow-card w-full sm:w-auto">
                 I&apos;m Hiring
                 <span className="block text-sm font-normal text-neutral-600 mt-0.5">Find verified talent</span>
               </button>
             </Link>
-            <Link href="/auth/signup/freelancer">
+            <Link href="/signup/freelancer">
               <button className="px-8 py-4 bg-primary text-white font-bold rounded-lg text-lg hover:bg-primary-dark transition-colors shadow-card border-2 border-primary-light w-full sm:w-auto">
                 I&apos;m a Freelancer
                 <span className="block text-sm font-normal text-primary-light mt-0.5">Find opportunities</span>

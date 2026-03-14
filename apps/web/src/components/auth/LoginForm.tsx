@@ -78,7 +78,7 @@ export function LoginForm() {
 
       <p className="text-center text-sm text-neutral-600">
         Don&apos;t have an account?{' '}
-        <Link href="/auth/signup/company" className="text-primary font-medium hover:underline">Sign up</Link>
+        <Link href="/signup/company" className="text-primary font-medium hover:underline">Sign up</Link>
       </p>
     </form>
   )

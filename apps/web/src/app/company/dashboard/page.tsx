@@ -28,7 +28,7 @@ export default async function CompanyDashboardPage() {
             <Link href={`/companies/${profile.slug}`} className="text-sm text-neutral-600 hover:text-secondary">
               View Profile
             </Link>
-            <form action="/auth/logout" method="POST">
+            <form action="/logout" method="POST">
               <button type="submit" className="text-sm text-neutral-600 hover:text-secondary">Logout</button>
             </form>
           </div>

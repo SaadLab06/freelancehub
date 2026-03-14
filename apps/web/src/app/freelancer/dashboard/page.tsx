@@ -30,7 +30,7 @@ export default async function FreelancerDashboardPage() {
                 View Profile
               </Link>
             )}
-            <form action="/auth/logout" method="POST">
+            <form action="/logout" method="POST">
               <button type="submit" className="text-sm text-neutral-600 hover:text-secondary">Logout</button>
             </form>
           </div>
