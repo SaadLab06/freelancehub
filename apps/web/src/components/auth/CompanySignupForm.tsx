@@ -26,7 +26,7 @@ export function CompanySignupForm() {
       },
     })
     if (error) { setError(error.message); setLoading(false); return }
-    router.push('/auth/verify-email')
+    router.push('/verify-email')
   }
 
   // Google OAuth
