@@ -38,13 +38,24 @@ Plans:
 
 **Requirements:** KYC-01 to KYC-07
 
+> **Note:** KYC-06 (12-month expiry) and KYC-07 (expiry reverts to unverified) are explicitly out of scope per user decision in 02-CONTEXT.md. KYC is permanent — no expiry, no renewal.
+
+**Plans:** 5 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — KYC database schema, private storage bucket, and TypeScript types
+- [ ] 02-02-PLAN.md — Freelancer KYC document upload wizard with auto-save and resubmission
+- [ ] 02-03-PLAN.md — Admin KYC review queue with card grid, document viewer, and review actions
+- [ ] 02-04-PLAN.md — KYC notifications, dashboard status card, and job listing gate enforcement
+- [ ] 02-05-PLAN.md — Build verification and human sign-off checkpoint
+
 **Success criteria:**
 1. Freelancer can upload identity documents through a multi-step wizard
-2. Documents are stored encrypted (S3 + KMS) and inaccessible via direct URL
+2. Documents are stored in a private Supabase Storage bucket (inaccessible via direct URL)
 3. Admin sees a review queue and can Approve / Reject / Request More Info
 4. Freelancer receives email + in-app notification on status change
 5. Unverified freelancer sees KYC prompt on every job listing page
-6. KYC expiry countdown is visible on freelancer dashboard
+6. ~~KYC expiry countdown is visible on freelancer dashboard~~ (removed — KYC is permanent per user decision)
 
 ---
 
