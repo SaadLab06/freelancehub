@@ -44,6 +44,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 01-02 | Used @supabase/ssr for Next.js App Router SSR cookie-based session handling |
 | 2026-03-14 | 01-02 | Avatars bucket public for reads — profile images meant to be publicly accessible via CDN |
 | 2026-03-14 | 01-02 | Auth trigger defaults role to freelancer — most signups will be freelancers, role set via raw_user_meta_data |
+| 2026-03-14 | 01-04 | Company name hidden on /companies/[slug] — semi-anonymous by design to prevent off-platform hiring |
+| 2026-03-14 | 01-04 | Company logo stored at {user_id}/company-logo.{ext} in avatars bucket via admin client server-side upload |
 | 2026-03-14 | 01-05 | Country hardcoded to Algeria (non-editable) — FreelanceHub Phase 1 serves Algerian freelancers only |
 | 2026-03-14 | 01-05 | FREE-02 (portfolio media) deferred to Phase 3 — form and public profile show deferral note |
 | 2026-03-14 | 01-05 | Avatar stored at {user_id}/avatar.{ext} in avatars bucket, existing file removed before re-upload |
@@ -57,6 +59,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 |------------|----------|-------|-------|
 | 01-01 | 22min | 2 | 21 |
 | 01-02 | 6min | 2 | 10 |
+| 01-04 | 15min | 2 | 7 |
 | 01-05 | 8min | 2 | 7 |
 
 ---
@@ -69,7 +72,7 @@ Execute Plan 06: `01-06-PLAN.md` — Company profile feature (final plan in Phas
 
 ## Last Session
 
-**Stopped at:** Completed 01-05-PLAN.md (freelancer profile, avatar upload, KYC-gated public profile)
+**Stopped at:** Completed 01-04-PLAN.md (company profile form, logo upload, public semi-anonymous profile)
 **Timestamp:** 2026-03-14T17:17:56Z
 
 ---

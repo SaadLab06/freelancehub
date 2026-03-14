@@ -14,13 +14,13 @@
 
 > **Note:** FREE-02 (portfolio media uploads — images, PDFs, links) is deferred to Phase 3. User decision confirmed in 01-CONTEXT.md: Phase 1 captures text-based profile fields plus avatar/logo file uploads only.
 
-**Plans:** 3/6 plans executed
+**Plans:** 4/6 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md — Turborepo monorepo scaffold + Next.js 14 app with FreelanceHub design tokens
 - [ ] 01-02-PLAN.md — Supabase auth config, database schema (users/company/freelancer), RLS policies, middleware
 - [ ] 01-03-PLAN.md — Homepage with dual CTAs + all auth pages (signup, login, verify, reset)
-- [ ] 01-04-PLAN.md — Company profile form + semi-anonymous public profile at /companies/[slug]
+- [x] 01-04-PLAN.md — Company profile form + semi-anonymous public profile at /companies/[slug]
 - [ ] 01-05-PLAN.md — Freelancer profile form with skill autocomplete + KYC-gated public profile
 - [ ] 01-06-PLAN.md — Build verification + human sign-off checkpoint
 
