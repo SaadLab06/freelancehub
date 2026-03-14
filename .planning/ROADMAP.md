@@ -10,7 +10,9 @@
 ## Phase 1: Foundation
 **Goal:** Monorepo scaffold, auth system, and basic company/freelancer profiles — users can register, log in, and have a profile.
 
-**Requirements:** AUTH-01 to AUTH-05, COMP-01 to COMP-02, FREE-01 to FREE-04
+**Requirements:** AUTH-01 to AUTH-05, COMP-01 to COMP-02, FREE-01, FREE-03, FREE-04
+
+> **Note:** FREE-02 (portfolio media uploads — images, PDFs, links) is deferred to Phase 3. User decision confirmed in 01-CONTEXT.md: Phase 1 captures text-based profile fields plus avatar/logo file uploads only.
 
 **Plans:** 6 plans
 
@@ -24,8 +26,8 @@ Plans:
 
 **Success criteria:**
 1. A new user can register as Company or Freelancer and receive a JWT session
-2. A logged-in company can complete their profile including SIRET
-3. A logged-in freelancer can complete their profile with skills and bio
+2. A logged-in company can complete their profile including SIRET and upload a logo
+3. A logged-in freelancer can complete their profile with skills, bio, and upload an avatar photo
 4. Password reset via email works end-to-end
 5. Monorepo builds cleanly (web, api, database packages)
 
@@ -49,7 +51,9 @@ Plans:
 ## Phase 3: Job Listings & Search
 **Goal:** Companies can post all 3 job types; all users can browse and search; Meilisearch powers instant results.
 
-**Requirements:** JOBS-01 to JOBS-06, SRCH-01 to SRCH-04, COMP-03 to COMP-05
+**Requirements:** JOBS-01 to JOBS-06, SRCH-01 to SRCH-04, COMP-03 to COMP-05, FREE-02
+
+> **Note:** FREE-02 (freelancer portfolio media uploads — images, PDFs, links) is implemented in this phase alongside job listings, as portfolio samples are most relevant when freelancers are applying to jobs.
 
 **Success criteria:**
 1. Company can create a fixed-price, hourly, and monthly salary job in under 5 minutes
@@ -58,6 +62,7 @@ Plans:
 4. Filters (type, budget, skills, country) narrow results correctly
 5. Job detail page renders JobPosting JSON-LD structured data (verified with Google Rich Results Test)
 6. Freelancer can bookmark a job and find it in their saved list
+7. Freelancer can upload portfolio samples (images, PDFs, links) to their profile
 
 ---
 
@@ -135,4 +140,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-14 — Phase 1 plans created (6 plans)*
+*Last updated: 2026-03-14 — Phase 1 requirements revised: FREE-02 moved to Phase 3; Phase 1 covers FREE-01, FREE-03, FREE-04 only*
