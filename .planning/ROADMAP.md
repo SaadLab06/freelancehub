@@ -17,7 +17,7 @@
 **Plans:** 6 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Turborepo monorepo scaffold + Next.js 14 app with FreelanceHub design tokens
+- [x] 01-01-PLAN.md — Turborepo monorepo scaffold + Next.js 14 app with FreelanceHub design tokens
 - [ ] 01-02-PLAN.md — Supabase auth config, database schema (users/company/freelancer), RLS policies, middleware
 - [ ] 01-03-PLAN.md — Homepage with dual CTAs + all auth pages (signup, login, verify, reset)
 - [ ] 01-04-PLAN.md — Company profile form + semi-anonymous public profile at /companies/[slug]
