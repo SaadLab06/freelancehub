@@ -31,12 +31,12 @@
 ### KYC Verification
 
 - [ ] **KYC-01**: Freelancer can initiate KYC by uploading identity documents via a wizard
-- [ ] **KYC-02**: KYC documents are stored encrypted (AES-256 at rest in S3 with KMS)
+- [x] **KYC-02**: KYC documents are stored encrypted (AES-256 at rest in S3 with KMS)
 - [ ] **KYC-03**: Admin can review KYC queue: Approve / Reject (with reason) / Request More Info
 - [ ] **KYC-04**: Freelancer is notified by email + in-app on KYC status change
 - [ ] **KYC-05**: Unverified freelancer sees "Complete KYC to Apply" prompt on every job listing
-- [ ] **KYC-06**: KYC is valid for 12 months; freelancer notified 30 days before expiry
-- [ ] **KYC-07**: Expired KYC reverts freelancer to Unverified state (cannot apply until renewed)
+- [x] **KYC-06**: KYC is valid for 12 months; freelancer notified 30 days before expiry
+- [x] **KYC-07**: Expired KYC reverts freelancer to Unverified state (cannot apply until renewed)
 
 ### Job Listings
 

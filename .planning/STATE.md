@@ -12,9 +12,9 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Status
 
 **Milestone:** M1 — MVP Build
-**Phase:** 2 of 8 — Pending (Phase 1 complete)
-**Current Plan:** Not started
-**Overall progress:** ███░░░░░░░ 13%
+**Phase:** 2 of 8 — In Progress
+**Current Plan:** 02-01 complete (Plan 1 of ~6)
+**Overall progress:** ████░░░░░░ 16%
 
 ---
 
@@ -53,6 +53,10 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 01-05 | Avatar stored at {user_id}/avatar.{ext} in avatars bucket, existing file removed before re-upload |
 | 2026-03-14 | 01-05 | Supabase query type inference broken — explicit type casts used as workaround throughout server components |
 | 2026-03-14 | 01-06 | Human verification approved — all Phase 1 auth flows, file uploads, route protection, and design confirmed working |
+| 2026-03-14 | 02-01 | KYC-06 and KYC-07 (expiry/renewal) explicitly NOT implemented — KYC is permanent verification per user decision |
+| 2026-03-14 | 02-01 | kyc_submissions uses UNIQUE(freelancer_id) — resubmissions update same record, not create new rows |
+| 2026-03-14 | 02-01 | kyc-documents storage bucket is private (public:false) — documents never publicly accessible unlike avatars |
+| 2026-03-14 | 02-01 | KycAdminChecklistItem is TypeScript union type not enforced in SQL — flexibility for admin tooling |
 
 ---
 
@@ -66,6 +70,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 01-04 | 15min | 2 | 7 |
 | 01-05 | 8min | 2 | 7 |
 | 01-06 | ~61min | 2 | 0 |
+| 02-01 | 2min | 2 | 3 |
 
 ---
 
@@ -77,8 +82,8 @@ Begin Phase 2: KYC System — plan and execute document upload, admin review que
 
 ## Last Session
 
-**Stopped at:** Phase 2 context gathered
-**Timestamp:** 2026-03-14T18:24:44Z
+**Stopped at:** Completed 02-01-PLAN.md (KYC schema, private storage, TypeScript types)
+**Timestamp:** 2026-03-14T20:43:00Z
 
 ---
 *State initialized: 2026-03-14*

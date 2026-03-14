@@ -43,7 +43,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — KYC database schema, private storage bucket, and TypeScript types
+- [x] 02-01-PLAN.md — KYC database schema, private storage bucket, and TypeScript types
 - [ ] 02-02-PLAN.md — Freelancer KYC document upload wizard with auto-save and resubmission
 - [ ] 02-03-PLAN.md — Admin KYC review queue with card grid, document viewer, and review actions
 - [ ] 02-04-PLAN.md — KYC notifications, dashboard status card, and job listing gate enforcement
@@ -151,4 +151,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-14 — Phase 1 requirements revised: FREE-02 moved to Phase 3; Phase 1 covers FREE-01, FREE-03, FREE-04 only*
+*Last updated: 2026-03-14 — Phase 2, Plan 01 complete: KYC schema, private storage bucket, TypeScript types*
