@@ -24,7 +24,7 @@ export function ResetPasswordForm({ mode }: ResetPasswordFormProps) {
     setError('')
     const supabase = createClient()
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/reset-password/confirm`,
+      redirectTo: `${window.location.origin}/reset-password/confirm`,
     })
     if (error) { setError(error.message); setLoading(false); return }
     setSuccess(true)

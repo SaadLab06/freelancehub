@@ -60,7 +60,7 @@ export function LoginForm() {
             className="w-4 h-4 rounded border-neutral-300 text-primary focus:ring-primary" />
           <span className="text-sm text-neutral-600">Remember me</span>
         </label>
-        <Link href="/auth/reset-password" className="text-sm text-primary hover:underline">Forgot password?</Link>
+        <Link href="/reset-password" className="text-sm text-primary hover:underline">Forgot password?</Link>
       </div>
 
       {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded p-3">{error}</p>}
