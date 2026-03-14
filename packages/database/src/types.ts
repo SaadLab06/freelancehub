@@ -1,5 +1,8 @@
-export type UserRole = 'company' | 'freelancer'
+export type UserRole = 'company' | 'freelancer' | 'admin'
 export type AvailabilityStatus = 'available' | 'not_available'
+export type KycStatus = 'draft' | 'pending_review' | 'approved' | 'rejected' | 'more_info_requested'
+export type KycDocumentType = 'national_id_front' | 'national_id_back' | 'selfie'
+export type KycAdminChecklistItem = 'blurry_photo' | 'expired_document' | 'selfie_mismatch' | 'wrong_document' | 'unreadable_text' | 'name_mismatch'
 
 export interface User {
   id: string
@@ -49,6 +52,43 @@ export interface Skill {
   category: string | null
 }
 
+export interface KycSubmission {
+  id: string
+  freelancer_id: string
+  status: KycStatus
+  admin_notes: string | null
+  admin_checklist: KycAdminChecklistItem[]
+  submitted_at: string | null
+  reviewed_at: string | null
+  reviewed_by: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface KycDocument {
+  id: string
+  submission_id: string
+  document_type: KycDocumentType
+  storage_path: string
+  file_name: string
+  file_size: number
+  mime_type: string
+  is_flagged: boolean
+  flag_reason: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface KycNotification {
+  id: string
+  user_id: string
+  type: 'kyc_approved' | 'kyc_rejected' | 'kyc_more_info' | 'kyc_submitted'
+  title: string
+  message: string
+  is_read: boolean
+  created_at: string
+}
+
 export interface Database {
   public: {
     Tables: {
@@ -69,6 +109,33 @@ export interface Database {
         Update: Partial<FreelancerProfile>
       }
       skills: { Row: Skill; Insert: Omit<Skill, 'id'>; Update: Partial<Skill> }
+      kyc_submissions: {
+        Row: KycSubmission
+        Insert: Omit<KycSubmission, 'id' | 'created_at' | 'updated_at'> & {
+          status?: KycStatus
+          admin_notes?: string | null
+          admin_checklist?: KycAdminChecklistItem[]
+          submitted_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+        }
+        Update: Partial<KycSubmission>
+      }
+      kyc_documents: {
+        Row: KycDocument
+        Insert: Omit<KycDocument, 'id' | 'created_at' | 'updated_at'> & {
+          is_flagged?: boolean
+          flag_reason?: string | null
+        }
+        Update: Partial<KycDocument>
+      }
+      kyc_notifications: {
+        Row: KycNotification
+        Insert: Omit<KycNotification, 'id' | 'created_at'> & {
+          is_read?: boolean
+        }
+        Update: Partial<KycNotification>
+      }
     }
   }
 }
