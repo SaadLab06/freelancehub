@@ -11,7 +11,7 @@ export default function HomePage() {
             FreelanceHub
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/auth/login" className="text-sm font-medium text-neutral-600 hover:text-secondary transition-colors">
+            <Link href="/login" className="text-sm font-medium text-neutral-600 hover:text-secondary transition-colors">
               Sign In
             </Link>
             <Link href="/auth/signup/company">

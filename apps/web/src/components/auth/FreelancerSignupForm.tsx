@@ -63,7 +63,7 @@ export function FreelancerSignupForm() {
       </Button>
 
       <p className="text-center text-sm text-neutral-600">
-        Already have an account? <Link href="/auth/login" className="text-primary font-medium hover:underline">Sign in</Link>
+        Already have an account? <Link href="/login" className="text-primary font-medium hover:underline">Sign in</Link>
       </p>
     </form>
   )

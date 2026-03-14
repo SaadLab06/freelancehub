@@ -6,7 +6,7 @@ import Link from 'next/link'
 export default async function CompanyDashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/auth/login')
+  if (!user) redirect('/login')
 
   const { data: profile } = await supabase
     .from('company_profiles')

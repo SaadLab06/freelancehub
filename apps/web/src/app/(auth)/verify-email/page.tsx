@@ -69,7 +69,7 @@ export default function VerifyEmailPage() {
             {resent ? 'Email resent' : 'Resend verification email'}
           </Button>
 
-          <Link href="/auth/login" className="block text-center text-sm text-primary font-medium hover:underline">
+          <Link href="/login" className="block text-center text-sm text-primary font-medium hover:underline">
             Back to sign in
           </Link>
         </div>

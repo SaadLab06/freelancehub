@@ -40,7 +40,7 @@ export function ResetPasswordForm({ mode }: ResetPasswordFormProps) {
     if (error) { setError(error.message); setLoading(false); return }
     setSuccess(true)
     setLoading(false)
-    setTimeout(() => router.push('/auth/login'), 2000)
+    setTimeout(() => router.push('/login'), 2000)
   }
 
   if (mode === 'request') {
@@ -55,7 +55,7 @@ export function ResetPasswordForm({ mode }: ResetPasswordFormProps) {
           <p className="text-sm text-neutral-700">
             Password reset link sent to <strong>{email}</strong>. Check your inbox — the link expires in 1 hour.
           </p>
-          <Link href="/auth/login" className="text-primary font-medium hover:underline text-sm">Back to sign in</Link>
+          <Link href="/login" className="text-primary font-medium hover:underline text-sm">Back to sign in</Link>
         </div>
       )
     }
@@ -68,7 +68,7 @@ export function ResetPasswordForm({ mode }: ResetPasswordFormProps) {
         {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded p-3">{error}</p>}
         <Button type="submit" loading={loading} className="w-full" size="lg">Send Reset Link</Button>
         <p className="text-center text-sm text-neutral-600">
-          Remember your password? <Link href="/auth/login" className="text-primary font-medium hover:underline">Sign in</Link>
+          Remember your password? <Link href="/login" className="text-primary font-medium hover:underline">Sign in</Link>
         </p>
       </form>
     )
