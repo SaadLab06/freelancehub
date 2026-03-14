@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** Phase 1 — Foundation (Auth + Profiles)
+**Current focus:** Phase 2 — KYC System (document upload, admin review, verification gates)
 
 ---
 
 ## Current Status
 
 **Milestone:** M1 — MVP Build
-**Phase:** 1 of 8 — In progress
-**Current Plan:** 6 of 6 (Phase 1)
-**Overall progress:** ██░░░░░░░░ 10%
+**Phase:** 2 of 8 — Pending (Phase 1 complete)
+**Current Plan:** 1 of ? (Phase 2)
+**Overall progress:** ███░░░░░░░ 13%
 
 ---
 
@@ -22,8 +22,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 | # | Phase | Goal | Status |
 |---|-------|------|--------|
-| 1 | Foundation | Auth, company/freelancer profiles, monorepo setup | ◑ In Progress |
-| 2 | KYC System | Document upload, admin review queue, verification gates | ○ Pending |
+| 1 | Foundation | Auth, company/freelancer profiles, monorepo setup | ● Complete |
+| 2 | KYC System | Document upload, admin review queue, verification gates | ◑ Up Next |
 | 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | ○ Pending |
 | 4 | Application Workflow | Apply, Kanban dashboard, screening questions, analytics | ○ Pending |
 | 5 | Contracts & Payments | Stripe Connect, escrow, milestones, hourly, salary billing | ○ Pending |
@@ -52,6 +52,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 01-05 | FREE-02 (portfolio media) deferred to Phase 3 — form and public profile show deferral note |
 | 2026-03-14 | 01-05 | Avatar stored at {user_id}/avatar.{ext} in avatars bucket, existing file removed before re-upload |
 | 2026-03-14 | 01-05 | Supabase query type inference broken — explicit type casts used as workaround throughout server components |
+| 2026-03-14 | 01-06 | Human verification approved — all Phase 1 auth flows, file uploads, route protection, and design confirmed working |
 
 ---
 
@@ -64,20 +65,21 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 01-03 | 14min | 2 | 17 |
 | 01-04 | 15min | 2 | 7 |
 | 01-05 | 8min | 2 | 7 |
+| 01-06 | ~61min | 2 | 0 |
 
 ---
 
 ## Next Step
 
-Execute Plan 06: `01-06-PLAN.md` — Company profile feature (final plan in Phase 1 Foundation).
+Begin Phase 2: KYC System — plan and execute document upload, admin review queue, and verification gates.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 01-03-PLAN.md (Auth UI — homepage, signup pages, login, email verification, password reset)
-**Timestamp:** 2026-03-14T17:23:33Z
+**Stopped at:** Completed 01-06-PLAN.md — Phase 1 Foundation fully verified and complete
+**Timestamp:** 2026-03-14T18:24:44Z
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-14*
+*Last updated: 2026-03-14 (Phase 1 complete)*
