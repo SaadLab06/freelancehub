@@ -40,7 +40,7 @@ Plans:
 
 > **Note:** KYC-06 (12-month expiry) and KYC-07 (expiry reverts to unverified) are explicitly out of scope per user decision in 02-CONTEXT.md. KYC is permanent — no expiry, no renewal.
 
-**Plans:** 5 plans
+**Plans:** 3/5 plans executed
 
 Plans:
 - [x] 02-01-PLAN.md — KYC database schema, private storage bucket, and TypeScript types

@@ -13,8 +13,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Milestone:** M1 — MVP Build
 **Phase:** 2 of 8 — In Progress
-**Current Plan:** 02-01 complete (Plan 1 of ~6)
-**Overall progress:** ████░░░░░░ 16%
+**Current Plan:** 02-03 complete (Plan 3 of ~6)
+**Overall progress:** █████░░░░░ 22%
 
 ---
 
@@ -57,6 +57,11 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 02-01 | kyc_submissions uses UNIQUE(freelancer_id) — resubmissions update same record, not create new rows |
 | 2026-03-14 | 02-01 | kyc-documents storage bucket is private (public:false) — documents never publicly accessible unlike avatars |
 | 2026-03-14 | 02-01 | KycAdminChecklistItem is TypeScript union type not enforced in SQL — flexibility for admin tooling |
+| 2026-03-14 | 02-02 | Auto-save on file select — upload immediately on onChange, no explicit save button, step advances on success |
+| 2026-03-14 | 02-02 | Wizard resume from initialDocuments prop — no localStorage, server-fetched state passed to client component |
+| 2026-03-14 | 02-02 | Dashboard KYC card is inline in dashboard/page.tsx — will be extracted to KycStatusCard.tsx in Plan 02-04 |
+| 2026-03-14 | 02-03 | Untyped admin client (no Database generic) bypasses Supabase Update type inference returning never |
+| 2026-03-14 | 02-03 | Admin redirects to /admin/kyc when visiting /company/* or /freelancer/* — role-aware cross-path redirects |
 
 ---
 
@@ -71,19 +76,19 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 01-05 | 8min | 2 | 7 |
 | 01-06 | ~61min | 2 | 0 |
 | 02-01 | 2min | 2 | 3 |
-
----
+| 02-02 | 8min | 2 | 6 |
+| 02-03 | 8min | 2 | 8 |
 
 ## Next Step
 
-Begin Phase 2: KYC System — plan and execute document upload, admin review queue, and verification gates.
+Continue Phase 2: KYC System — execute Plan 04 (verification gates on job application flow).
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 02-01-PLAN.md (KYC schema, private storage, TypeScript types)
-**Timestamp:** 2026-03-14T20:43:00Z
+**Stopped at:** Completed 02-03-PLAN.md (Admin KYC review queue, card grid, document viewer, approve/reject/request-more-info)
+**Timestamp:** 2026-03-14T20:56:30Z
 
 ---
 *State initialized: 2026-03-14*
