@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { sendKycStatusEmail, buildKycEmailHtml } from '@/lib/email'
 import type { KycAdminChecklistItem, KycSubmission } from '@freelancehub/database'
 
 type ReviewAction = 'approve' | 'reject' | 'request_more_info'
@@ -54,8 +55,39 @@ export async function POST(
 
   const now = new Date().toISOString()
 
+  // Helper: fetch freelancer email for notifications
+  async function getFreelancerInfo(submissionId: string): Promise<{ userId: string; email: string } | null> {
+    const { data: submission } = await adminClient
+      .from('kyc_submissions')
+      .select('freelancer_id')
+      .eq('id', submissionId)
+      .single() as { data: { freelancer_id: string } | null, error: unknown }
+
+    if (!submission) return null
+
+    const { data: userRow } = await adminClient
+      .from('users')
+      .select('id, email')
+      .eq('id', submission.freelancer_id)
+      .single() as { data: { id: string; email: string } | null, error: unknown }
+
+    if (!userRow) return null
+    return { userId: userRow.id, email: userRow.email }
+  }
+
+  // Helper: insert in-app notification
+  async function insertNotification(
+    userId: string,
+    type: 'kyc_approved' | 'kyc_rejected' | 'kyc_more_info',
+    title: string,
+    message: string
+  ): Promise<void> {
+    await adminClient
+      .from('kyc_notifications')
+      .insert({ user_id: userId, type, title, message, is_read: false })
+  }
+
   if (action === 'approve') {
-    // Update submission to approved — DB trigger will auto-set is_kyc_verified=TRUE
     const { data, error } = await adminClient
       .from('kyc_submissions')
       .update({
@@ -69,6 +101,20 @@ export async function POST(
       .single() as { data: KycSubmission | null, error: { message: string } | null }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+    // Notify freelancer — in-app + email
+    const freelancerInfo = await getFreelancerInfo(id)
+    if (freelancerInfo) {
+      const title = 'KYC Approved'
+      const message = 'Your identity has been verified. You can now apply to jobs.'
+      await insertNotification(freelancerInfo.userId, 'kyc_approved', title, message)
+      await sendKycStatusEmail(
+        freelancerInfo.email,
+        title,
+        buildKycEmailHtml(title, message)
+      )
+    }
+
     return NextResponse.json({ success: true, submission: data })
   }
 
@@ -86,6 +132,21 @@ export async function POST(
       .single() as { data: KycSubmission | null, error: { message: string } | null }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+    // Notify freelancer — in-app + email
+    const freelancerInfo = await getFreelancerInfo(id)
+    if (freelancerInfo) {
+      const title = 'KYC Rejected'
+      const rejectionReason = notes ? `Reason: ${notes}` : 'No specific reason provided.'
+      const message = `Your KYC submission was rejected. ${rejectionReason}`
+      await insertNotification(freelancerInfo.userId, 'kyc_rejected', title, message)
+      await sendKycStatusEmail(
+        freelancerInfo.email,
+        title,
+        buildKycEmailHtml(title, message)
+      )
+    }
+
     return NextResponse.json({ success: true, submission: data })
   }
 
@@ -117,6 +178,19 @@ export async function POST(
           .eq('submission_id', id)
           .eq('document_type', flagged.document_type)
       }
+    }
+
+    // Notify freelancer — in-app + email
+    const freelancerInfo = await getFreelancerInfo(id)
+    if (freelancerInfo) {
+      const title = 'Additional Information Required'
+      const message = 'We need additional information for your verification. Please check the flagged items and resubmit.'
+      await insertNotification(freelancerInfo.userId, 'kyc_more_info', title, message)
+      await sendKycStatusEmail(
+        freelancerInfo.email,
+        title,
+        buildKycEmailHtml(title, message)
+      )
     }
 
     return NextResponse.json({ success: true, submission: data })
