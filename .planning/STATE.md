@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 10 of 15 (API Route Migration)
-**Current Plan:** 10-01 (TBD)
+**Current Plan:** Not started
 **Overall progress:** █████████████░░░░░░░ 60% (M1 18/18 plans, v2.0 4/4 plans for Phase 9)
 **Last activity:** 2026-03-15 — Phase 9 complete (verification: all 4 success criteria pass, pnpm build + type-check succeed)
 
