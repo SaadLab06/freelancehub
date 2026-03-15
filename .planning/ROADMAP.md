@@ -57,7 +57,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 - [x] **Phase 9: Drizzle Schema & Database Package** - Rewrite packages/database with Drizzle ORM schema and type-safe exports
 - [x] **Phase 10: API Route Migration** - Convert all 30+ API routes from Supabase client to Drizzle queries (completed 2026-03-15)
-- [ ] **Phase 11: Storage Migration** - Replace Supabase Storage with AWS S3 (CloudFront public, presigned private)
+- [x] **Phase 11: Storage Migration** - Replace Supabase Storage with AWS S3 (CloudFront public, presigned private) (completed 2026-03-15)
 - [ ] **Phase 12: Auth Migration** - Replace Supabase Auth with Auth.js v5 (Credentials + Google OAuth, DB sessions)
 - [ ] **Phase 13: Authorization Layer** - Remove RLS policies, implement app-layer authorization guards
 - [ ] **Phase 14: Database Hosting** - Migrate from Supabase PostgreSQL to AWS RDS in same VPC as ECS
@@ -168,7 +168,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
 | 9. Drizzle Schema & Database Package | 4/4 | Complete    | 2026-03-15 | 2026-03-15 |
 | 10. API Route Migration | 4/4 | Complete    | 2026-03-15 | - |
-| 11. Storage Migration | 1/2 | In Progress|  | - |
+| 11. Storage Migration | 2/2 | Complete   | 2026-03-15 | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
 | 13. Authorization Layer | v2.0 | 0/? | Not started | - |
 | 14. Database Hosting | v2.0 | 0/? | Not started | - |

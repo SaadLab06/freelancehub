@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Phase 11 — Storage Migration (Plan 01 complete — @freelancehub/storage package created)
+**Current focus:** v2.0 Phase 11 — Storage Migration (Plan 02 complete — all 6 API routes migrated to S3)
 
 ---
 
@@ -13,9 +13,9 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 11 of 15 (Storage Migration)
-**Current Plan:** Plan 01 complete (Plan 02 next)
-**Overall progress:** ██████████████░░░░░░ 70% (M1 18/18 plans, v2.0 Phases 9-11 Plan 01 complete)
-**Last activity:** 2026-03-15 — Phase 11 Plan 01 complete (@freelancehub/storage package created, pnpm build passes)
+**Current Plan:** Plan 02 complete (Phase 11 complete)
+**Overall progress:** ███████████████░░░░░ 73% (M1 18/18 plans, v2.0 Phases 9-11 complete)
+**Last activity:** 2026-03-15 — Phase 11 Plan 02 complete (all 6 API routes migrated to S3, zero Supabase Storage imports, pnpm build passes)
 
 ---
 
@@ -33,7 +33,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 | 8 | SEO & i18n | SSR optimization, Google for Jobs, FR/AR/EN | Paused |
 | 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | Complete |
 | 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Complete |
-| 11 | Storage Migration | Supabase Storage to AWS S3 | Not started |
+| 11 | Storage Migration | Supabase Storage to AWS S3 | Complete |
 | 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
 | 13 | Authorization Layer | Remove RLS, add app-layer guards | Not started |
 | 14 | Database Hosting | Supabase DB to AWS RDS | Not started |
@@ -45,6 +45,8 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [11-02]: Full S3 key stored as storage_path — new uploads store complete key (with prefix); existing Supabase records silently fail S3 delete (acceptable, files being decommissioned)
+- [11-02]: portfolio/[id] delete uses storage_path directly as S3 key — upload route stores full key, no prefix prepending needed
 - [11-01]: Lazy singleton S3Client via Proxy — env vars read at runtime not module load time, avoiding edge runtime failures
 - [11-01]: deleteFiles silently ignores NoSuchKey/NotFound — matches previous Supabase storage.remove() silent-ignore behavior
 - [11-01]: getPublicUrl is pure string construction (no API call) — CloudFront serves all public files
@@ -134,15 +136,15 @@ None yet.
 
 ## Next Step
 
-Execute Phase 11 Plan 02 (Storage Migration — migrate upload API routes to use @freelancehub/storage). `/gsd:execute-phase 11`
+Execute Phase 12 (Auth Migration — Supabase Auth to Auth.js v5). `/gsd:execute-phase 12`
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 11-01-PLAN.md — @freelancehub/storage package created, pnpm build passes
+**Stopped at:** Completed 11-02-PLAN.md — all 6 API routes migrated to S3, zero Supabase Storage imports in API routes, pnpm build passes
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 11 Plan 01 complete — @freelancehub/storage package created with S3 upload/delete/presign/url helpers, registered in monorepo, pnpm build passes)*
+*Last updated: 2026-03-15 (Phase 11 Plan 02 complete — 6 API routes migrated from Supabase Storage to @freelancehub/storage S3; public files use CloudFront CDN URLs, private KYC uses presigned URLs)*
