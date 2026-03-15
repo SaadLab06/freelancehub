@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { syncJobToIndex } from '@/lib/meilisearch/sync'
 import type { JobListing, ScreeningQuestion, JobStatus, JobType, ScreeningQuestionType } from '@freelancehub/database'
 
 function generateSlug(title: string): string {
@@ -174,6 +175,17 @@ export async function POST(request: Request) {
 
   if (jobError) return NextResponse.json({ error: jobError.message }, { status: 500 })
   if (!job) return NextResponse.json({ error: 'Failed to create job' }, { status: 500 })
+
+  // Sync to Meilisearch if published
+  if (job.status === 'published') {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const cpQuery = supabase.from('company_profiles') as any
+    const { data: cp } = await cpQuery
+      .select('company_name, logo_url')
+      .eq('id', profile.id)
+      .single() as { data: { company_name: string; logo_url: string | null } | null }
+    await syncJobToIndex(job, cp?.company_name ?? '', cp?.logo_url)
+  }
 
   // Insert screening questions
   if (screening_questions.length > 0) {

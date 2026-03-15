@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { syncJobToIndex, removeJobFromIndex } from '@/lib/meilisearch/sync'
 import type { JobListing, ScreeningQuestion, JobStatus, JobType, ScreeningQuestionType } from '@freelancehub/database'
 
 interface ScreeningQuestionInput {
@@ -161,6 +162,22 @@ export async function PUT(
 
   // Fetch updated job with screening questions
   const updatedJob = await getJobOwnedBy(supabase, id, companyId)
+
+  // Sync to Meilisearch
+  if (updatedJob) {
+    if (updatedJob.status === 'published') {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const cpQuery = supabase.from('company_profiles') as any
+      const { data: cp } = await cpQuery
+        .select('company_name, logo_url')
+        .eq('id', companyId)
+        .single() as { data: { company_name: string; logo_url: string | null } | null }
+      await syncJobToIndex(updatedJob, cp?.company_name ?? '', cp?.logo_url)
+    } else if (updatedJob.status === 'closed' || updatedJob.status === 'draft') {
+      await removeJobFromIndex(id)
+    }
+  }
+
   return NextResponse.json({ job: updatedJob })
 }
 
@@ -187,6 +204,9 @@ export async function DELETE(
     .eq('id', id) as { error: { message: string } | null }
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+  // Remove from Meilisearch index
+  await removeJobFromIndex(id)
 
   return NextResponse.json({ message: 'Job closed successfully' })
 }
