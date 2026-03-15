@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { uploadFile, getPublicUrl, deleteFiles } from '@freelancehub/storage'
 import { getCurrentUser } from '@/lib/auth/session'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
@@ -20,34 +20,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'File must be smaller than 5MB' }, { status: 400 })
   }
 
-  // Supabase Storage — will be migrated to S3 in Phase 11
-  const adminClient = createAdminClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { autoRefreshToken: false, persistSession: false } }
-  )
-
   const ext = file.name.split('.').pop() || 'jpg'
-  const filePath = `${user.id}/avatar.${ext}`
+  const key = `avatars/${user.id}/avatar.${ext}`
 
   // Remove existing avatar first (ignore error if not found)
-  await adminClient.storage.from('avatars').remove([filePath])
+  await deleteFiles({ bucket: 'public', keys: [key] })
 
-  const arrayBuffer = await file.arrayBuffer()
-  const { error: uploadError } = await adminClient.storage
-    .from('avatars')
-    .upload(filePath, arrayBuffer, {
-      contentType: file.type,
-      upsert: true,
-    })
+  const buffer = Buffer.from(await file.arrayBuffer())
+  await uploadFile({ bucket: 'public', key, body: buffer, contentType: file.type })
 
-  if (uploadError) {
-    return NextResponse.json({ error: uploadError.message }, { status: 500 })
-  }
-
-  const { data: { publicUrl } } = adminClient.storage
-    .from('avatars')
-    .getPublicUrl(filePath)
+  const publicUrl = getPublicUrl(key)
 
   return NextResponse.json({ url: publicUrl })
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { uploadFile, getPublicUrl, deleteFiles } from '@freelancehub/storage'
 import { db } from '@freelancehub/database'
 import {
   getFreelancerByUserId,
@@ -56,34 +56,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Project not found' }, { status: 404 })
   }
 
-  // Use admin client for storage uploads (same pattern as avatar/logo uploads)
-  // Supabase Storage — will be migrated to S3 in Phase 11
-  const adminClient = createAdminClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { autoRefreshToken: false, persistSession: false } }
-  )
-
-  // Build storage path: {user_id}/{project_id}/{filename}
+  // Build S3 key (full path stored as storage_path): portfolio/{user_id}/{project_id}/{file}
   const timestamp = Date.now()
   const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-  const filePath = `${user.id}/${projectId}/${timestamp}-${sanitizedName}`
+  const key = `portfolio/${user.id}/${projectId}/${timestamp}-${sanitizedName}`
 
-  const arrayBuffer = await file.arrayBuffer()
-  const { error: uploadError } = await adminClient.storage
-    .from('portfolio')
-    .upload(filePath, arrayBuffer, {
-      contentType: file.type,
-      upsert: false,
-    })
+  const buffer = Buffer.from(await file.arrayBuffer())
+  await uploadFile({ bucket: 'public', key, body: buffer, contentType: file.type })
 
-  if (uploadError) {
-    return NextResponse.json({ error: uploadError.message }, { status: 500 })
-  }
-
-  const { data: { publicUrl } } = adminClient.storage
-    .from('portfolio')
-    .getPublicUrl(filePath)
+  const publicUrl = getPublicUrl(key)
 
   // Determine attachment_type from mime_type
   const attachmentType = isPdf ? 'pdf' : 'image'
@@ -92,14 +73,14 @@ export async function POST(request: Request) {
   const attachment = await insertPortfolioAttachment(db, {
     projectId,
     attachmentType,
-    storagePath: filePath,
+    storagePath: key,
     url: publicUrl,
     fileName: file.name,
     fileSize: file.size,
     mimeType: file.type,
   }).catch(async (err) => {
     // Clean up uploaded file if DB insert fails
-    await adminClient.storage.from('portfolio').remove([filePath])
+    await deleteFiles({ bucket: 'public', keys: [key] })
     throw err
   })
 
