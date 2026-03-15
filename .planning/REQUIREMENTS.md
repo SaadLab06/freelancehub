@@ -16,8 +16,8 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 
 ### Storage
 
-- [ ] **STOR-01**: Public file uploads (avatars, logos, portfolio) use AWS S3 with CloudFront CDN URLs
-- [ ] **STOR-02**: Private file uploads (KYC documents) use AWS S3 with presigned URLs for admin access
+- [x] **STOR-01**: Public file uploads (avatars, logos, portfolio) use AWS S3 with CloudFront CDN URLs
+- [x] **STOR-02**: Private file uploads (KYC documents) use AWS S3 with presigned URLs for admin access
 - [ ] **STOR-03**: All 5 upload API routes are converted from Supabase Storage to S3
 
 ### Authentication

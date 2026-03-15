@@ -5,17 +5,17 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Phase 10 — API Route Migration (COMPLETE — all 4 plans done)
+**Current focus:** v2.0 Phase 11 — Storage Migration (Plan 01 complete — @freelancehub/storage package created)
 
 ---
 
 ## Current Status
 
 **Milestone:** v2.0 — Infrastructure Migration
-**Phase:** 10 of 15 (API Route Migration)
-**Current Plan:** Not started
-**Overall progress:** ██████████████░░░░░░ 68% (M1 18/18 plans, v2.0 Phases 9-10 complete, Phase 11 next)
-**Last activity:** 2026-03-15 — Phase 10 Plan 04 complete (portfolio query module + 6 routes migrated, full migration verified)
+**Phase:** 11 of 15 (Storage Migration)
+**Current Plan:** Plan 01 complete (Plan 02 next)
+**Overall progress:** ██████████████░░░░░░ 70% (M1 18/18 plans, v2.0 Phases 9-11 Plan 01 complete)
+**Last activity:** 2026-03-15 — Phase 11 Plan 01 complete (@freelancehub/storage package created, pnpm build passes)
 
 ---
 
@@ -45,6 +45,10 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [11-01]: Lazy singleton S3Client via Proxy — env vars read at runtime not module load time, avoiding edge runtime failures
+- [11-01]: deleteFiles silently ignores NoSuchKey/NotFound — matches previous Supabase storage.remove() silent-ignore behavior
+- [11-01]: getPublicUrl is pure string construction (no API call) — CloudFront serves all public files
+- [11-01]: packages/* glob in pnpm-workspace.yaml auto-detects packages/storage — no root package.json change needed
 - [10-04]: getPortfolioProjectOwned returns null for both missing and unauthorized — prevents project id enumeration
 - [10-04]: Storage adminClient retained with Phase 11 comment in 6 upload routes — explicit scope boundary
 - [10-04]: meilisearch fullReindex() internal Supabase usage acceptable — only route handler required migration
@@ -130,15 +134,15 @@ None yet.
 
 ## Next Step
 
-Execute Phase 11 (Storage Migration — Supabase Storage to AWS S3). `/gsd:execute-phase 11`
+Execute Phase 11 Plan 02 (Storage Migration — migrate upload API routes to use @freelancehub/storage). `/gsd:execute-phase 11`
 
 ---
 
 ## Last Session
 
-**Stopped at:** Phase 11 plans created and verified
+**Stopped at:** Completed 11-01-PLAN.md — @freelancehub/storage package created, pnpm build passes
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 10 complete — all 4 plans done; 30+ routes migrated to Drizzle, zero supabase.from() data calls remain, pnpm build passes)*
+*Last updated: 2026-03-15 (Phase 11 Plan 01 complete — @freelancehub/storage package created with S3 upload/delete/presign/url helpers, registered in monorepo, pnpm build passes)*

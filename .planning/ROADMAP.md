@@ -168,7 +168,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
 | 9. Drizzle Schema & Database Package | 4/4 | Complete    | 2026-03-15 | 2026-03-15 |
 | 10. API Route Migration | 4/4 | Complete    | 2026-03-15 | - |
-| 11. Storage Migration | v2.0 | 0/2 | Planned | - |
+| 11. Storage Migration | 1/2 | In Progress|  | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
 | 13. Authorization Layer | v2.0 | 0/? | Not started | - |
 | 14. Database Hosting | v2.0 | 0/? | Not started | - |
