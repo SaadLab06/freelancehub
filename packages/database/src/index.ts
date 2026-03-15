@@ -13,4 +13,14 @@ export type {
   KycSubmission,
   KycDocument,
   KycNotification,
+  // Phase 3 types
+  JobType,
+  JobStatus,
+  ScreeningQuestionType,
+  PortfolioAttachmentType,
+  JobListing,
+  ScreeningQuestion,
+  JobBookmark,
+  PortfolioProject,
+  PortfolioAttachment,
 } from './types'
