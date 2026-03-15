@@ -1,280 +1,77 @@
-export type UserRole = 'company' | 'freelancer' | 'admin'
-export type AvailabilityStatus = 'available' | 'not_available'
-export type KycStatus = 'draft' | 'pending_review' | 'approved' | 'rejected' | 'more_info_requested'
-export type KycDocumentType = 'national_id_front' | 'national_id_back' | 'selfie'
-export type KycAdminChecklistItem = 'blurry_photo' | 'expired_document' | 'selfie_mismatch' | 'wrong_document' | 'unreadable_text' | 'name_mismatch'
+import type { InferSelectModel, InferInsertModel } from 'drizzle-orm'
+import {
+  users,
+  companyProfiles,
+  freelancerProfiles,
+  skills,
+  kycSubmissions,
+  kycDocuments,
+  kycNotifications,
+  jobListings,
+  screeningQuestions,
+  jobBookmarks,
+  portfolioProjects,
+  portfolioAttachments,
+} from './schema'
 
-// Phase 3: Job Listings & Search
-export type JobType = 'fixed_price' | 'hourly' | 'monthly_salary'
-export type JobStatus = 'draft' | 'published' | 'closed'
-export type ScreeningQuestionType = 'free_text' | 'yes_no' | 'multiple_choice'
-export type PortfolioAttachmentType = 'image' | 'pdf' | 'link'
+// Users
+export type User = InferSelectModel<typeof users>
+export type NewUser = InferInsertModel<typeof users>
 
-export interface User {
-  id: string
-  email: string
-  role: UserRole
-  email_verified: boolean
-  created_at: string
-  updated_at: string
-}
+// Companies
+export type CompanyProfile = InferSelectModel<typeof companyProfiles>
+export type NewCompanyProfile = InferInsertModel<typeof companyProfiles>
 
-export interface CompanyProfile {
-  id: string
-  user_id: string
-  company_name: string
-  siret: string
-  industry: string | null
-  description: string | null
-  logo_url: string | null
-  slug: string
-  is_profile_complete: boolean
-  job_postings_count: number
-  hires_count: number
-  created_at: string
-  updated_at: string
-}
+// Freelancers
+export type FreelancerProfile = InferSelectModel<typeof freelancerProfiles>
+export type NewFreelancerProfile = InferInsertModel<typeof freelancerProfiles>
 
-export interface FreelancerProfile {
-  id: string
-  user_id: string
-  full_name: string
-  username: string
-  country: string
-  skills: string[]
-  hourly_rate: number | null
-  bio: string | null
-  avatar_url: string | null
-  availability: AvailabilityStatus
-  is_kyc_verified: boolean
-  is_profile_complete: boolean
-  created_at: string
-  updated_at: string
-}
+// Skills
+export type Skill = InferSelectModel<typeof skills>
+export type NewSkill = InferInsertModel<typeof skills>
 
-export interface Skill {
-  id: string
-  name: string
-  category: string | null
-}
+// KYC
+export type KycSubmission = InferSelectModel<typeof kycSubmissions>
+export type NewKycSubmission = InferInsertModel<typeof kycSubmissions>
+export type KycDocument = InferSelectModel<typeof kycDocuments>
+export type NewKycDocument = InferInsertModel<typeof kycDocuments>
+export type KycNotification = InferSelectModel<typeof kycNotifications>
+export type NewKycNotification = InferInsertModel<typeof kycNotifications>
 
-export interface KycSubmission {
-  id: string
-  freelancer_id: string
-  status: KycStatus
-  admin_notes: string | null
-  admin_checklist: KycAdminChecklistItem[]
-  submitted_at: string | null
-  reviewed_at: string | null
-  reviewed_by: string | null
-  created_at: string
-  updated_at: string
-}
+// Jobs
+export type JobListing = InferSelectModel<typeof jobListings>
+export type NewJobListing = InferInsertModel<typeof jobListings>
+export type ScreeningQuestion = InferSelectModel<typeof screeningQuestions>
+export type NewScreeningQuestion = InferInsertModel<typeof screeningQuestions>
+export type JobBookmark = InferSelectModel<typeof jobBookmarks>
+export type NewJobBookmark = InferInsertModel<typeof jobBookmarks>
 
-export interface KycDocument {
-  id: string
-  submission_id: string
-  document_type: KycDocumentType
-  storage_path: string
-  file_name: string
-  file_size: number
-  mime_type: string
-  is_flagged: boolean
-  flag_reason: string | null
-  created_at: string
-  updated_at: string
-}
-
-export interface KycNotification {
-  id: string
-  user_id: string
-  type: 'kyc_approved' | 'kyc_rejected' | 'kyc_more_info' | 'kyc_submitted'
-  title: string
-  message: string
-  is_read: boolean
-  created_at: string
-}
+// Portfolio
+export type PortfolioProject = InferSelectModel<typeof portfolioProjects>
+export type NewPortfolioProject = InferInsertModel<typeof portfolioProjects>
+export type PortfolioAttachment = InferSelectModel<typeof portfolioAttachments>
+export type NewPortfolioAttachment = InferInsertModel<typeof portfolioAttachments>
 
 // ============================================================
-// Phase 3 Interfaces
+// Union types derived from pgEnums (for component props, form validation, etc.)
 // ============================================================
 
-export interface JobListing {
-  id: string
-  company_id: string
-  title: string
-  description: string
-  job_type: JobType
-  status: JobStatus
-  slug: string
-  skills: string[]
-  country: string
+export type UserRole = User['role']
+export type AvailabilityStatus = FreelancerProfile['availability']
+export type KycStatus = KycSubmission['status']
+export type KycDocumentType = KycDocument['document_type']
+export type KycNotificationType = KycNotification['type']
+export type JobType = JobListing['job_type']
+export type JobStatus = JobListing['status']
+export type ScreeningQuestionType = ScreeningQuestion['question_type']
+export type PortfolioAttachmentType = PortfolioAttachment['attachment_type']
 
-  // Fixed-price fields
-  budget_amount: number | null
-  deadline: string | null
-  milestones: { title: string; amount: number }[]
-
-  // Hourly fields
-  hourly_rate_min: number | null
-  hourly_rate_max: number | null
-  hours_per_week: number | null
-  estimated_duration: string | null
-
-  // Monthly salary fields
-  monthly_rate: number | null
-  contract_duration: string | null
-  trial_period_days: number | null
-
-  published_at: string | null
-  created_at: string
-  updated_at: string
-}
-
-export interface ScreeningQuestion {
-  id: string
-  job_id: string
-  question_text: string
-  question_type: ScreeningQuestionType
-  options: string[] | null
-  sort_order: number
-  created_at: string
-}
-
-export interface JobBookmark {
-  id: string
-  freelancer_id: string
-  job_id: string
-  created_at: string
-}
-
-export interface PortfolioProject {
-  id: string
-  freelancer_id: string
-  title: string
-  description: string | null
-  skills: string[]
-  sort_order: number
-  created_at: string
-  updated_at: string
-}
-
-export interface PortfolioAttachment {
-  id: string
-  project_id: string
-  attachment_type: PortfolioAttachmentType
-  storage_path: string | null
-  url: string | null
-  file_name: string | null
-  file_size: number | null
-  mime_type: string | null
-  sort_order: number
-  created_at: string
-}
-
-export interface Database {
-  public: {
-    Tables: {
-      users: { Row: User; Insert: Omit<User, 'created_at' | 'updated_at'>; Update: Partial<User> }
-      company_profiles: {
-        Row: CompanyProfile
-        Insert: Omit<CompanyProfile, 'id' | 'created_at' | 'updated_at' | 'job_postings_count' | 'hires_count'> & {
-          job_postings_count?: number
-          hires_count?: number
-        }
-        Update: Partial<CompanyProfile>
-      }
-      freelancer_profiles: {
-        Row: FreelancerProfile
-        Insert: Omit<FreelancerProfile, 'id' | 'created_at' | 'updated_at' | 'is_kyc_verified'> & {
-          is_kyc_verified?: boolean
-        }
-        Update: Partial<FreelancerProfile>
-      }
-      skills: { Row: Skill; Insert: Omit<Skill, 'id'>; Update: Partial<Skill> }
-      kyc_submissions: {
-        Row: KycSubmission
-        Insert: Omit<KycSubmission, 'id' | 'created_at' | 'updated_at'> & {
-          status?: KycStatus
-          admin_notes?: string | null
-          admin_checklist?: KycAdminChecklistItem[]
-          submitted_at?: string | null
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-        }
-        Update: Partial<KycSubmission>
-      }
-      kyc_documents: {
-        Row: KycDocument
-        Insert: Omit<KycDocument, 'id' | 'created_at' | 'updated_at'> & {
-          is_flagged?: boolean
-          flag_reason?: string | null
-        }
-        Update: Partial<KycDocument>
-      }
-      kyc_notifications: {
-        Row: KycNotification
-        Insert: Omit<KycNotification, 'id' | 'created_at'> & {
-          is_read?: boolean
-        }
-        Update: Partial<KycNotification>
-      }
-
-      // Phase 3 tables
-      job_listings: {
-        Row: JobListing
-        Insert: Omit<JobListing, 'id' | 'created_at' | 'updated_at'> & {
-          skills?: string[]
-          country?: string
-          milestones?: { title: string; amount: number }[]
-          budget_amount?: number | null
-          deadline?: string | null
-          hourly_rate_min?: number | null
-          hourly_rate_max?: number | null
-          hours_per_week?: number | null
-          estimated_duration?: string | null
-          monthly_rate?: number | null
-          contract_duration?: string | null
-          trial_period_days?: number | null
-          published_at?: string | null
-          status?: JobStatus
-        }
-        Update: Partial<JobListing>
-      }
-      screening_questions: {
-        Row: ScreeningQuestion
-        Insert: Omit<ScreeningQuestion, 'id' | 'created_at'> & {
-          sort_order?: number
-          options?: string[] | null
-        }
-        Update: Partial<ScreeningQuestion>
-      }
-      job_bookmarks: {
-        Row: JobBookmark
-        Insert: Omit<JobBookmark, 'id' | 'created_at'>
-        Update: Partial<JobBookmark>
-      }
-      portfolio_projects: {
-        Row: PortfolioProject
-        Insert: Omit<PortfolioProject, 'id' | 'created_at' | 'updated_at'> & {
-          description?: string | null
-          skills?: string[]
-          sort_order?: number
-        }
-        Update: Partial<PortfolioProject>
-      }
-      portfolio_attachments: {
-        Row: PortfolioAttachment
-        Insert: Omit<PortfolioAttachment, 'id' | 'created_at'> & {
-          storage_path?: string | null
-          url?: string | null
-          file_name?: string | null
-          file_size?: number | null
-          mime_type?: string | null
-          sort_order?: number
-        }
-        Update: Partial<PortfolioAttachment>
-      }
-    }
-  }
-}
+// KycAdminChecklistItem — kept as a string union for use in CHECKLIST_LABELS Record keys
+// and admin review forms. admin_checklist column is TEXT[] in the schema.
+export type KycAdminChecklistItem =
+  | 'blurry_photo'
+  | 'expired_document'
+  | 'selfie_mismatch'
+  | 'wrong_document'
+  | 'unreadable_text'
+  | 'name_mismatch'

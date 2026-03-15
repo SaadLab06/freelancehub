@@ -1,12 +1,11 @@
 import { createClient } from '@supabase/supabase-js'
-import type { Database } from './types'
 
 export function createSupabaseClient(supabaseUrl: string, supabaseAnonKey: string) {
-  return createClient<Database>(supabaseUrl, supabaseAnonKey)
+  return createClient(supabaseUrl, supabaseAnonKey)
 }
 
 export function createSupabaseAdminClient(supabaseUrl: string, serviceRoleKey: string) {
-  return createClient<Database>(supabaseUrl, serviceRoleKey, {
+  return createClient(supabaseUrl, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false }
   })
 }

@@ -1,26 +1,48 @@
-export { createSupabaseClient, createSupabaseAdminClient } from './client'
+// Drizzle client
+export { db } from './db'
+export type { Database } from './db'
+
+// All schema tables and enums
+export * from './schema'
+
+// All inferred types
 export type {
-  Database,
   User,
+  NewUser,
   CompanyProfile,
+  NewCompanyProfile,
   FreelancerProfile,
+  NewFreelancerProfile,
   Skill,
+  NewSkill,
+  KycSubmission,
+  NewKycSubmission,
+  KycDocument,
+  NewKycDocument,
+  KycNotification,
+  NewKycNotification,
+  JobListing,
+  NewJobListing,
+  ScreeningQuestion,
+  NewScreeningQuestion,
+  JobBookmark,
+  NewJobBookmark,
+  PortfolioProject,
+  NewPortfolioProject,
+  PortfolioAttachment,
+  NewPortfolioAttachment,
+  // Union types derived from pgEnums
   UserRole,
   AvailabilityStatus,
   KycStatus,
   KycDocumentType,
-  KycAdminChecklistItem,
-  KycSubmission,
-  KycDocument,
-  KycNotification,
-  // Phase 3 types
+  KycNotificationType,
   JobType,
   JobStatus,
   ScreeningQuestionType,
   PortfolioAttachmentType,
-  JobListing,
-  ScreeningQuestion,
-  JobBookmark,
-  PortfolioProject,
-  PortfolioAttachment,
+  KycAdminChecklistItem,
 } from './types'
+
+// Legacy Supabase client — kept until Phase 10 migrates all routes to Drizzle
+export { createSupabaseClient, createSupabaseAdminClient } from './client'
