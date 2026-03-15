@@ -24,7 +24,7 @@
 ### Freelancer Profile
 
 - [x] **FREE-01**: Freelancer can complete profile (name, country, skills, hourly rate, bio, portfolio)
-- [ ] **FREE-02**: Freelancer can upload portfolio samples (images, PDFs, links)
+- [x] **FREE-02**: Freelancer can upload portfolio samples (images, PDFs, links)
 - [x] **FREE-03**: Freelancer profile is publicly visible at `/freelancers/[username]` (only if KYC verified)
 - [x] **FREE-04**: Freelancer can set availability status (available / not available)
 
@@ -40,11 +40,11 @@
 
 ### Job Listings
 
-- [ ] **JOBS-01**: Company can create a fixed-price job (title, description, budget, milestones, deadline)
-- [ ] **JOBS-02**: Company can create an hourly job (title, description, hourly rate range, hrs/week, duration)
-- [ ] **JOBS-03**: Company can create a monthly salary job (title, description, monthly rate, duration, trial period)
+- [x] **JOBS-01**: Company can create a fixed-price job (title, description, budget, milestones, deadline)
+- [x] **JOBS-02**: Company can create an hourly job (title, description, hourly rate range, hrs/week, duration)
+- [x] **JOBS-03**: Company can create a monthly salary job (title, description, monthly rate, duration, trial period)
 - [ ] **JOBS-04**: All jobs are publicly browseable by all users (verified and unverified)
-- [ ] **JOBS-05**: Company can add up to 5 screening questions to a job posting
+- [x] **JOBS-05**: Company can add up to 5 screening questions to a job posting
 - [ ] **JOBS-06**: Job detail page includes Google for Jobs (JobPosting JSON-LD structured data)
 
 ### Search & Discovery
@@ -52,7 +52,7 @@
 - [ ] **SRCH-01**: Freelancer can search and filter jobs (keyword, type, budget, skills, country)
 - [ ] **SRCH-02**: Company can search and filter freelancers (skills, availability, experience, rating)
 - [ ] **SRCH-03**: Unverified freelancers are invisible in company freelancer search results
-- [ ] **SRCH-04**: Freelancer can save/bookmark job listings
+- [x] **SRCH-04**: Freelancer can save/bookmark job listings
 
 ### Applications
 

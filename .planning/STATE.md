@@ -12,9 +12,9 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Status
 
 **Milestone:** M1 — MVP Build
-**Phase:** 3 of 8 — Not Started
-**Current Plan:** 03-01 (Phase 3 begins next)
-**Overall progress:** ████████░░ 38%
+**Phase:** 3 of 8 — In Progress
+**Current Plan:** 03-02
+**Overall progress:** ████████░░ 40%
 
 ---
 
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 |---|-------|------|--------|
 | 1 | Foundation | Auth, company/freelancer profiles, monorepo setup | ● Complete |
 | 2 | KYC System | Document upload, admin review queue, verification gates | ● Complete |
-| 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | ○ Pending |
+| 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | ◑ In Progress |
 | 4 | Application Workflow | Apply, Kanban dashboard, screening questions, analytics | ○ Pending |
 | 5 | Contracts & Payments | Stripe Connect, escrow, milestones, hourly, salary billing | ○ Pending |
 | 6 | Messaging & Reviews | In-app messaging, bidirectional reviews, ratings | ○ Pending |
@@ -68,6 +68,9 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-14 | 02-05 | Build and type-check pass with zero errors — KYC system is production-ready from compilation standpoint |
 | 2026-03-14 | 02-05 | All 10 KYC route directories confirmed present before human sign-off checkpoint |
 | 2026-03-14 | 02-05 | Human sign-off approved — Phase 2 KYC System complete, Phase 3 Job Listings ready to begin |
+| 2026-03-15 | 03-01 | milestones typed as { title: string; amount: number }[] in JSONB — structured for Phase 5 milestone payments |
+| 2026-03-15 | 03-01 | Portfolio storage bucket public:true — portfolio content is publicly visible on freelancer profiles |
+| 2026-03-15 | 03-01 | RLS for portfolio_attachments uses JOIN to portfolio_projects — no direct user_id on attachments table |
 
 ---
 
@@ -86,18 +89,19 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 02-03 | 8min | 2 | 8 |
 | 02-04 | 5min | 2 | 8 |
 | 02-05 | 2min | 2 | 0 |
+| 03-01 | 2min | 2 | 3 |
 
 ## Next Step
 
-Phase 2 KYC System is complete (human-verified and approved). Continue with Phase 3: Job Listings & Search — begin with Plan 03-01.
+Phase 3 Plan 01 complete — database schema and TypeScript types for all Phase 3 entities are in place. Continue with Plan 03-02.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Phase 3 context gathered
-**Timestamp:** 2026-03-14T21:18:30Z
+**Stopped at:** Completed 03-01-PLAN.md
+**Timestamp:** 2026-03-15T00:22:00Z
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-14 (Phase 2 complete)*
+*Last updated: 2026-03-15 (Phase 3 Plan 01 complete)*
