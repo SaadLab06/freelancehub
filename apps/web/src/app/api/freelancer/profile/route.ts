@@ -1,25 +1,17 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import type { FreelancerProfile } from '@freelancehub/database'
+import { getCurrentUser } from '@/lib/auth/session'
+import { db, getFreelancerByUserId, upsertFreelancerProfile } from '@freelancehub/database'
 
 export async function GET() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { data, error } = await supabase
-    .from('freelancer_profiles')
-    .select('*')
-    .eq('user_id', user.id)
-    .single() as { data: FreelancerProfile | null, error: { code: string; message: string } | null }
-
-  if (error && error.code !== 'PGRST116') return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json({ profile: data || null })
+  const profile = await getFreelancerByUserId(db, { userId: user.id })
+  return NextResponse.json({ profile: profile ?? null })
 }
 
 export async function PUT(request: Request) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const body = await request.json()
@@ -29,7 +21,7 @@ export async function PUT(request: Request) {
     hourly_rate?: number
     bio?: string
     avatar_url?: string
-    availability?: string
+    availability?: 'available' | 'not_available'
   }
 
   // Validate required fields: name + at least 1 skill
@@ -40,28 +32,19 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: 'At least one skill is required' }, { status: 400 })
   }
 
-  // Generate username from full_name + user id suffix
-  const baseUsername = full_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-  const username = `${baseUsername}-${user.id.slice(0, 8)}`
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const queryBuilder = supabase.from('freelancer_profiles') as any
-  const { data, error } = await (queryBuilder
-    .upsert({
-      user_id: user.id,
-      full_name: full_name.trim(),
-      username,
-      country: 'Algeria', // Per user decision: Algeria only in Phase 1
-      skills: skills.slice(0, 20), // Max 20 skills
-      hourly_rate: hourly_rate ? Number(hourly_rate) : null,
-      bio: bio?.trim() || null,
-      avatar_url: avatar_url || null,
-      availability: availability || 'available',
-      is_profile_complete: !!(full_name && skills?.length > 0),
-    }, { onConflict: 'user_id' })
-    .select()
-    .single() as unknown as Promise<{ data: FreelancerProfile | null, error: { message: string } | null }>)
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json({ profile: data })
+  try {
+    const profile = await upsertFreelancerProfile(db, {
+      userId: user.id,
+      fullName: full_name,
+      skills,
+      hourlyRate: hourly_rate != null ? Number(hourly_rate) : null,
+      bio: bio ?? null,
+      avatarUrl: avatar_url ?? null,
+      availability: availability ?? 'available',
+    })
+    return NextResponse.json({ profile })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Internal server error'
+    return NextResponse.json({ error: message }, { status: 500 })
+  }
 }
