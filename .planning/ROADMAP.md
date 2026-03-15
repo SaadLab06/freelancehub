@@ -66,6 +66,17 @@ Plans:
 
 > **Note:** FREE-02 (freelancer portfolio media uploads — images, PDFs, links) is implemented in this phase alongside job listings, as portfolio samples are most relevant when freelancers are applying to jobs.
 
+**Plans:** 7 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Database schema + TypeScript types for jobs, portfolio, bookmarks
+- [ ] 03-02-PLAN.md — Job creation form, CRUD APIs, and company job dashboard
+- [ ] 03-03-PLAN.md — Freelancer portfolio system (projects with images/PDFs/links)
+- [ ] 03-04-PLAN.md — Public job board with list rows, inline expand, detail page, JSON-LD, bookmarks
+- [ ] 03-05-PLAN.md — Meilisearch integration, search API, live search bar and filters
+- [ ] 03-06-PLAN.md — Freelancer search page (verified-only results with filters)
+- [ ] 03-07-PLAN.md — Build verification and human sign-off checkpoint
+
 **Success criteria:**
 1. Company can create a fixed-price, hourly, and monthly salary job in under 5 minutes
 2. All jobs appear in the public job board with correct type badges
