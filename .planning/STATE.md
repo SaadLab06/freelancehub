@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Milestone:** M1 — MVP Build
 **Phase:** 3 of 8 — Complete
-**Current Plan:** 03-06 (complete) — Phase 3 done, advancing to Phase 4
+**Current Plan:** Not started
 **Overall progress:** ████████████ 56%
 
 ---
