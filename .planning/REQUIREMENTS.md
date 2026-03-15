@@ -10,8 +10,8 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 ### Database Layer
 
 - [x] **DBLR-01**: All 12 database tables are defined as Drizzle ORM schema with type-safe TypeScript inference
-- [ ] **DBLR-02**: All 30+ API routes use Drizzle queries instead of Supabase `.from().select()` calls
-- [ ] **DBLR-03**: Reusable query functions exist in `packages/database/src/queries/` for all major entities
+- [x] **DBLR-02**: All 30+ API routes use Drizzle queries instead of Supabase `.from().select()` calls
+- [x] **DBLR-03**: Reusable query functions exist in `packages/database/src/queries/` for all major entities
 - [x] **DBLR-04**: `packages/database` exports Drizzle-inferred types replacing manual TypeScript interfaces
 
 ### Storage

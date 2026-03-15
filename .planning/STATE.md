@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 10 of 15 (API Route Migration)
-**Current Plan:** 10-04 complete (4/4 plans, Phase 10 COMPLETE)
+**Current Plan:** Not started
 **Overall progress:** ██████████████░░░░░░ 68% (M1 18/18 plans, v2.0 Phases 9-10 complete, Phase 11 next)
 **Last activity:** 2026-03-15 — Phase 10 Plan 04 complete (portfolio query module + 6 routes migrated, full migration verified)
 
