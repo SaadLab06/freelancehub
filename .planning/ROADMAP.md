@@ -55,7 +55,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 **Milestone Goal:** Replace all Supabase dependencies with Drizzle ORM + Auth.js v5 + AWS RDS PostgreSQL + AWS S3. Zero Supabase code remaining.
 
-- [ ] **Phase 9: Drizzle Schema & Database Package** - Rewrite packages/database with Drizzle ORM schema and type-safe exports
+- [x] **Phase 9: Drizzle Schema & Database Package** - Rewrite packages/database with Drizzle ORM schema and type-safe exports
 - [ ] **Phase 10: API Route Migration** - Convert all 30+ API routes from Supabase client to Drizzle queries
 - [ ] **Phase 11: Storage Migration** - Replace Supabase Storage with AWS S3 (CloudFront public, presigned private)
 - [ ] **Phase 12: Auth Migration** - Replace Supabase Auth with Auth.js v5 (Credentials + Google OAuth, DB sessions)
@@ -76,9 +76,9 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
   4. Existing manual TypeScript interfaces in the codebase are replaced by Drizzle-inferred types
 **Plans**:
   - [x] 09-01: Install Drizzle ORM deps + define all 12 table schemas (7 schema files)
-  - 09-02: Drizzle relations, pg.Pool client, drizzle-kit config
-  - 09-03: Replace manual TS interfaces with Drizzle-inferred types, update all imports
-  - 09-04: Build verification + human sign-off
+  - [x] 09-02: Drizzle relations, pg.Pool client, drizzle-kit config
+  - [x] 09-03: Replace manual TS interfaces with Drizzle-inferred types, update all imports
+  - [x] 09-04: Build verification + human sign-off
 
 ### Phase 10: API Route Migration
 **Goal**: Every API route uses Drizzle query functions instead of Supabase `.from().select()` calls
@@ -160,7 +160,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 6. Messaging & Reviews | M1 | 0/? | Paused | - |
 | 7. Admin & CRM | M1 | 0/? | Paused | - |
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
-| 9. Drizzle Schema & Database Package | 3/4 | In Progress|  | - |
+| 9. Drizzle Schema & Database Package | 4/4 | Complete   | 2026-03-15 | 2026-03-15 |
 | 10. API Route Migration | v2.0 | 0/? | Not started | - |
 | 11. Storage Migration | v2.0 | 0/? | Not started | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
@@ -170,4 +170,4 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-15 -- 09-01 complete (Drizzle schema for all 12 tables)*
+*Last updated: 2026-03-15 — Phase 9 complete (all 12 Drizzle schemas, types, client, verification — pnpm build + type-check pass)*

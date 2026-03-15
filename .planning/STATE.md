@@ -5,17 +5,17 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Phase 9 — Drizzle Schema & Database Package
+**Current focus:** v2.0 Phase 10 — API Route Migration
 
 ---
 
 ## Current Status
 
 **Milestone:** v2.0 — Infrastructure Migration
-**Phase:** 9 of 15 (Drizzle Schema & Database Package)
-**Current Plan:** 09-04 (Migrate Supabase queries — TBD)
-**Overall progress:** ████████████░░░░░░░░ 55% (M1 18/18 plans, v2.0 3/4 plans)
-**Last activity:** 2026-03-15 — Plan 09-03 complete (Drizzle-inferred types, index.ts, consumer file fixes)
+**Phase:** 10 of 15 (API Route Migration)
+**Current Plan:** 10-01 (TBD)
+**Overall progress:** █████████████░░░░░░░ 60% (M1 18/18 plans, v2.0 4/4 plans for Phase 9)
+**Last activity:** 2026-03-15 — Phase 9 complete (verification: all 4 success criteria pass, pnpm build + type-check succeed)
 
 ---
 
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 | 6 | Messaging & Reviews | In-app messaging, bidirectional reviews, ratings | Paused |
 | 7 | Admin & CRM | Admin dashboard, KYC queue, Bitrix24 sync | Paused |
 | 8 | SEO & i18n | SSR optimization, Google for Jobs, FR/AR/EN | Paused |
-| 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | In progress (3/4) |
+| 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | Complete |
 | 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Not started |
 | 11 | Storage Migration | Supabase Storage to AWS S3 | Not started |
 | 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
@@ -45,6 +45,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [09-04]: Connection test deferred to Phase 10 — pg.Pool client config correct, actual PostgreSQL query requires running instance
 - [09-03]: KycAdminChecklistItem kept as string union — needed for Record<KycAdminChecklistItem, string> UI component pattern
 - [09-03]: Drizzle numeric() returns string | null — consumer code uses parseFloat() at display/compute sites
 - [09-03]: Removed Supabase Database generic from all client calls — transition to untyped Supabase client is correct for migration period
@@ -117,15 +118,15 @@ None yet.
 
 ## Next Step
 
-Ready to execute Phase 9, Plan 09-04.
+Ready to plan Phase 10 (API Route Migration) — convert 30+ API routes from Supabase client to Drizzle queries.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 09-03-PLAN.md (Drizzle-inferred types, index.ts, consumer file fixes)
+**Stopped at:** Completed 09-04-PLAN.md (Phase 9 verification — all 4 criteria pass, pnpm build + type-check succeed)
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (09-03 complete — Drizzle-inferred types replace manual interfaces; pnpm type-check passes)*
+*Last updated: 2026-03-15 (Phase 9 complete — all 12 Drizzle schemas, types, client, verification; pnpm build + type-check pass)*
