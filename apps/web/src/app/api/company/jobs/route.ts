@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
 import { syncJobToIndex } from '@/lib/meilisearch/sync'
-import type { JobListing, ScreeningQuestion, JobStatus, JobType, ScreeningQuestionType } from '@freelancehub/database'
+import { db, getCompanyByUserId, getCompanyJobs, createJob, insertScreeningQuestions } from '@freelancehub/database'
+import { getCurrentUser } from '@/lib/auth/session'
+import type { JobStatus, JobType, ScreeningQuestionType } from '@freelancehub/database'
 
 function generateSlug(title: string): string {
   const base = title
@@ -43,69 +44,28 @@ interface CreateJobBody {
 }
 
 export async function GET(request: Request) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  // Verify company role
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const profileQuery = supabase.from('company_profiles') as any
-  const { data: profile } = await profileQuery
-    .select('id')
-    .eq('user_id', user.id)
-    .single() as { data: { id: string } | null }
-
+  const profile = await getCompanyByUserId(db, { userId: user.id })
   if (!profile) return NextResponse.json({ error: 'Company profile not found' }, { status: 403 })
 
   const url = new URL(request.url)
-  const statusFilter = url.searchParams.get('status')
+  const statusFilter = url.searchParams.get('status') ?? undefined
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const jobsQuery = supabase.from('job_listings') as any
-  let query = jobsQuery
-    .select(`
-      *,
-      screening_questions(count)
-    `)
-    .eq('company_id', profile.id)
-    .order('created_at', { ascending: false })
-
-  if (statusFilter && statusFilter !== 'all') {
-    // Frontend uses 'active' to mean 'published'
-    const dbStatus = statusFilter === 'active' ? 'published' : statusFilter
-    query = query.eq('status', dbStatus)
-  }
-
-  const { data, error } = await query as {
-    data: (JobListing & { screening_questions: { count: number }[] })[] | null
-    error: { message: string } | null
-  }
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-  // Map status for frontend consumption
-  const jobs = (data || []).map(job => ({
-    ...job,
-    screening_questions_count: job.screening_questions?.[0]?.count ?? 0,
-    screening_questions: undefined,
-  }))
+  const jobs = await getCompanyJobs(db, {
+    companyId: profile.id,
+    status: statusFilter,
+  })
 
   return NextResponse.json({ jobs })
 }
 
 export async function POST(request: Request) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  // Verify company role and get company_id
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const profileQuery = supabase.from('company_profiles') as any
-  const { data: profile } = await profileQuery
-    .select('id')
-    .eq('user_id', user.id)
-    .single() as { data: { id: string } | null }
-
+  const profile = await getCompanyByUserId(db, { userId: user.id })
   if (!profile) return NextResponse.json({ error: 'Company profile not found' }, { status: 403 })
 
   const body = await request.json() as CreateJobBody
@@ -144,63 +104,43 @@ export async function POST(request: Request) {
   }
 
   const slug = generateSlug(title)
-  const published_at = status === 'published' ? new Date().toISOString() : null
+  const publishedAt = status === 'published' ? new Date() : null
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const jobsInsert = supabase.from('job_listings') as any
-  const { data: job, error: jobError } = await jobsInsert
-    .insert({
-      company_id: profile.id,
-      title,
-      description,
-      job_type,
-      status,
-      slug,
-      skills,
-      country,
-      published_at,
-      budget_amount: budget_amount ?? null,
-      deadline: deadline ?? null,
-      milestones: milestones ?? [],
-      hourly_rate_min: hourly_rate_min ?? null,
-      hourly_rate_max: hourly_rate_max ?? null,
-      hours_per_week: hours_per_week ?? null,
-      estimated_duration: estimated_duration ?? null,
-      monthly_rate: monthly_rate ?? null,
-      contract_duration: contract_duration ?? null,
-      trial_period_days: trial_period_days ?? null,
-    })
-    .select()
-    .single() as { data: JobListing | null, error: { message: string } | null }
+  const job = await createJob(db, {
+    companyId: profile.id,
+    title,
+    description,
+    jobType: job_type,
+    status,
+    skills,
+    country,
+    slug,
+    publishedAt,
+    budgetAmount: budget_amount ?? null,
+    deadline: deadline ?? null,
+    milestones: milestones ?? [],
+    hourlyRateMin: hourly_rate_min ?? null,
+    hourlyRateMax: hourly_rate_max ?? null,
+    hoursPerWeek: hours_per_week ?? null,
+    estimatedDuration: estimated_duration ?? null,
+    monthlyRate: monthly_rate ?? null,
+    contractDuration: contract_duration ?? null,
+    trialPeriodDays: trial_period_days ?? null,
+  })
 
-  if (jobError) return NextResponse.json({ error: jobError.message }, { status: 500 })
   if (!job) return NextResponse.json({ error: 'Failed to create job' }, { status: 500 })
 
   // Sync to Meilisearch if published
   if (job.status === 'published') {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const cpQuery = supabase.from('company_profiles') as any
-    const { data: cp } = await cpQuery
-      .select('company_name, logo_url')
-      .eq('id', profile.id)
-      .single() as { data: { company_name: string; logo_url: string | null } | null }
-    await syncJobToIndex(job, cp?.company_name ?? '', cp?.logo_url)
+    await syncJobToIndex(job, profile.company_name, profile.logo_url ?? undefined)
   }
 
   // Insert screening questions
   if (screening_questions.length > 0) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const sqInsert = supabase.from('screening_questions') as any
-    const { error: sqError } = await sqInsert.insert(
-      screening_questions.map((sq, idx) => ({
-        job_id: job.id,
-        question_text: sq.question_text,
-        question_type: sq.question_type,
-        options: sq.options ?? null,
-        sort_order: idx,
-      }))
-    )
-    if (sqError) return NextResponse.json({ error: sqError.message }, { status: 500 })
+    await insertScreeningQuestions(db, {
+      jobId: job.id,
+      questions: screening_questions,
+    })
   }
 
   return NextResponse.json({ job }, { status: 201 })

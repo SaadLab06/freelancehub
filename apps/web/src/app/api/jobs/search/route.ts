@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import client from '@/lib/meilisearch/client'
-import { createClient } from '@/lib/supabase/server'
-import type { JobListing } from '@freelancehub/database'
+import { db, searchJobsFallback } from '@freelancehub/database'
 
 const INDEX_NAME = 'jobs'
 
@@ -51,71 +50,24 @@ export async function GET(request: Request) {
         limit,
       })
     } catch (err) {
-      console.warn('[Search] Meilisearch error, falling back to Supabase:', err)
+      console.warn('[Search] Meilisearch error, falling back to Drizzle:', err)
     }
   }
 
-  // Fallback: Supabase ILIKE query
-  const supabase = await createClient()
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const jobsQuery = supabase.from('job_listings') as any
-  let query = jobsQuery
-    .select(`
-      id, title, description, job_type, skills, country, slug,
-      budget_amount, hourly_rate_min, hourly_rate_max, monthly_rate,
-      published_at,
-      company_profiles(company_name, logo_url)
-    `)
-    .eq('status', 'published')
-    .order('published_at', { ascending: false })
-    .range((page - 1) * limit, page * limit - 1)
-
-  if (q) {
-    query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%`)
-  }
-  if (type && type !== 'all') {
-    query = query.eq('job_type', type)
-  }
-  if (country) {
-    query = query.eq('country', country)
-  }
-  if (budgetMin) {
-    query = query.gte('budget_amount', parseInt(budgetMin, 10))
-  }
-  if (budgetMax) {
-    query = query.lte('budget_amount', parseInt(budgetMax, 10))
-  }
-
-  const { data, error } = await query as {
-    data: (JobListing & { company_profiles: { company_name: string; logo_url: string | null } | null })[] | null
-    error: { message: string } | null
-  }
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
-  }
-
-  const hits = (data || []).map(job => ({
-    id: job.id,
-    title: job.title,
-    description: job.description,
-    job_type: job.job_type,
-    skills: job.skills,
-    country: job.country,
-    slug: job.slug,
-    budget_amount: job.budget_amount,
-    hourly_rate_min: job.hourly_rate_min,
-    hourly_rate_max: job.hourly_rate_max,
-    monthly_rate: job.monthly_rate,
-    published_at: job.published_at,
-    company_name: job.company_profiles?.company_name ?? '',
-    company_logo_url: job.company_profiles?.logo_url ?? null,
-  }))
+  // Fallback: Drizzle ILIKE query
+  const result = await searchJobsFallback(db, {
+    query: q,
+    type,
+    country,
+    budgetMin: budgetMin ? parseInt(budgetMin, 10) : null,
+    budgetMax: budgetMax ? parseInt(budgetMax, 10) : null,
+    page,
+    limit,
+  })
 
   return NextResponse.json({
-    hits,
-    totalHits: hits.length,
+    hits: result.hits,
+    totalHits: result.totalHits,
     page,
     limit,
   })
