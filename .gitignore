@@ -3,5 +3,17 @@ node_modules/
 dist/
 .env
 .env.local
+.env.*
+!.env.example
 .turbo/
 *.tsbuildinfo
+
+# Claude Code / planning
+.claude/
+.planning/
+CLAUDE.md
+excalidraw.log
+
+# Project docs (not code)
+project-docs/
+FreelanceHub_PRD_v2.0.docx
