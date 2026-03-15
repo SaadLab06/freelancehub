@@ -5,17 +5,17 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Infrastructure Migration — Replace Supabase with Drizzle + Auth.js + AWS RDS + S3
+**Current focus:** v2.0 Phase 9 — Drizzle Schema & Database Package
 
 ---
 
 ## Current Status
 
 **Milestone:** v2.0 — Infrastructure Migration
-**Phase:** Not started (defining requirements)
+**Phase:** 9 of 15 (Drizzle Schema & Database Package)
 **Current Plan:** —
-**Overall progress:** ░░░░░░░░░░ 0%
-**Last activity:** 2026-03-15 — Milestone v2.0 started
+**Overall progress:** ██████████░░░░░░░░░░ 50% (M1 18/18 plans, v2.0 0/? plans)
+**Last activity:** 2026-03-15 — v2.0 roadmap created (Phases 9-15)
 
 ---
 
@@ -23,110 +23,99 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 | # | Phase | Goal | Status |
 |---|-------|------|--------|
-| 1 | Foundation | Auth, company/freelancer profiles, monorepo setup | ● Complete |
-| 2 | KYC System | Document upload, admin review queue, verification gates | ● Complete |
-| 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | ● Complete |
-| 4 | Application Workflow | Apply, Kanban dashboard, screening questions, analytics | ○ Pending |
-| 5 | Contracts & Payments | Stripe Connect, escrow, milestones, hourly, salary billing | ○ Pending |
-| 6 | Messaging & Reviews | In-app messaging, bidirectional reviews, ratings | ○ Pending |
-| 7 | Admin & CRM | Admin dashboard, KYC queue, Bitrix24 sync, disputes | ○ Pending |
-| 8 | SEO & i18n | SSR optimization, Google for Jobs, French/Arabic/English | ○ Pending |
+| 1 | Foundation | Auth, company/freelancer profiles, monorepo setup | Complete |
+| 2 | KYC System | Document upload, admin review queue, verification gates | Complete |
+| 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | Complete |
+| 4 | Application Workflow | Apply, Kanban dashboard, screening questions | Paused |
+| 5 | Contracts & Payments | Stripe Connect, escrow, milestones, hourly, salary | Paused |
+| 6 | Messaging & Reviews | In-app messaging, bidirectional reviews, ratings | Paused |
+| 7 | Admin & CRM | Admin dashboard, KYC queue, Bitrix24 sync | Paused |
+| 8 | SEO & i18n | SSR optimization, Google for Jobs, FR/AR/EN | Paused |
+| 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | Not started |
+| 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Not started |
+| 11 | Storage Migration | Supabase Storage to AWS S3 | Not started |
+| 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
+| 13 | Authorization Layer | Remove RLS, add app-layer guards | Not started |
+| 14 | Database Hosting | Supabase DB to AWS RDS | Not started |
+| 15 | Cleanup & Docs | Remove all Supabase code, update docs | Not started |
 
 ---
 
 ## Decisions Log
 
+Recent decisions affecting current work (full log below):
+
+- [v2.0]: Drizzle ORM over Prisma — 7KB bundle, TS-native types, no codegen
+- [v2.0]: Auth.js v5 over Supabase Auth — portable, Drizzle adapter, DB sessions
+- [v2.0]: AWS RDS over Aurora/Neon — same VPC as ECS, simpler pricing
+- [v2.0]: App-layer auth over RLS — portable and testable guards
+
+<details>
+<summary>Full M1 decisions log (Phases 1-3)</summary>
+
 | Date | Phase-Plan | Decision |
 |------|------------|----------|
 | 2026-03-14 | 01-01 | Used next.config.mjs (not .ts) — Next.js 14 requires .js/.mjs config |
 | 2026-03-14 | 01-01 | Added packageManager field to root package.json — required by Turborepo 2.x |
-| 2026-03-14 | 01-01 | packages/database exports stub that throws until Supabase env vars set in Plan 02 |
-| 2026-03-14 | 01-01 | DM Sans via Google Fonts @import in globals.css (not next/font — deferred optimization) |
-| 2026-03-14 | 01-02 | Used @supabase/ssr for Next.js App Router SSR cookie-based session handling |
-| 2026-03-14 | 01-02 | Avatars bucket public for reads — profile images meant to be publicly accessible via CDN |
-| 2026-03-14 | 01-02 | Auth trigger defaults role to freelancer — most signups will be freelancers, role set via raw_user_meta_data |
-| 2026-03-14 | 01-03 | remember-me uses client-side fh_remember cookie (7d/30d) — Supabase session length set in dashboard, cookie communicates preference |
-| 2026-03-14 | 01-03 | ResetPasswordForm dual-mode via prop — single component handles request and confirm flows |
-| 2026-03-14 | 01-04 | Company name hidden on /companies/[slug] — semi-anonymous by design to prevent off-platform hiring |
-| 2026-03-14 | 01-04 | Company logo stored at {user_id}/company-logo.{ext} in avatars bucket via admin client server-side upload |
-| 2026-03-14 | 01-05 | Country hardcoded to Algeria (non-editable) — FreelanceHub Phase 1 serves Algerian freelancers only |
-| 2026-03-14 | 01-05 | FREE-02 (portfolio media) deferred to Phase 3 — form and public profile show deferral note |
-| 2026-03-14 | 01-05 | Avatar stored at {user_id}/avatar.{ext} in avatars bucket, existing file removed before re-upload |
-| 2026-03-14 | 01-05 | Supabase query type inference broken — explicit type casts used as workaround throughout server components |
-| 2026-03-14 | 01-06 | Human verification approved — all Phase 1 auth flows, file uploads, route protection, and design confirmed working |
-| 2026-03-14 | 02-01 | KYC-06 and KYC-07 (expiry/renewal) explicitly NOT implemented — KYC is permanent verification per user decision |
-| 2026-03-14 | 02-01 | kyc_submissions uses UNIQUE(freelancer_id) — resubmissions update same record, not create new rows |
-| 2026-03-14 | 02-01 | kyc-documents storage bucket is private (public:false) — documents never publicly accessible unlike avatars |
-| 2026-03-14 | 02-01 | KycAdminChecklistItem is TypeScript union type not enforced in SQL — flexibility for admin tooling |
-| 2026-03-14 | 02-02 | Auto-save on file select — upload immediately on onChange, no explicit save button, step advances on success |
-| 2026-03-14 | 02-02 | Wizard resume from initialDocuments prop — no localStorage, server-fetched state passed to client component |
-| 2026-03-14 | 02-02 | Dashboard KYC card is inline in dashboard/page.tsx — will be extracted to KycStatusCard.tsx in Plan 02-04 |
-| 2026-03-14 | 02-03 | Untyped admin client (no Database generic) bypasses Supabase Update type inference returning never |
-| 2026-03-14 | 02-03 | Admin redirects to /admin/kyc when visiting /company/* or /freelancer/* — role-aware cross-path redirects |
-| 2026-03-14 | 02-04 | Resend SDK with graceful RESEND_API_KEY fallback — email send skipped with console.warn when key not set |
-| 2026-03-14 | 02-04 | KYC gate uses browse-freely approach — subtle amber banner + disabled apply button, no modal/session-blocking per user decision |
-| 2026-03-14 | 02-04 | KycStatusCard extracted from inline dashboard/page.tsx to standalone component with submission + documents props |
-| 2026-03-14 | 02-05 | Build and type-check pass with zero errors — KYC system is production-ready from compilation standpoint |
-| 2026-03-14 | 02-05 | All 10 KYC route directories confirmed present before human sign-off checkpoint |
-| 2026-03-14 | 02-05 | Human sign-off approved — Phase 2 KYC System complete, Phase 3 Job Listings ready to begin |
-| 2026-03-15 | 03-01 | milestones typed as { title: string; amount: number }[] in JSONB — structured for Phase 5 milestone payments |
-| 2026-03-15 | 03-01 | Portfolio storage bucket public:true — portfolio content is publicly visible on freelancer profiles |
-| 2026-03-15 | 03-01 | RLS for portfolio_attachments uses JOIN to portfolio_projects — no direct user_id on attachments table |
-| 2026-03-15 | 03-02 | Single scrollable JobForm (not wizard) with inline type-selector cards adapting fields dynamically |
-| 2026-03-15 | 03-02 | Screening questions updated via delete-existing + re-insert on PUT — simpler than diffing |
-| 2026-03-15 | 03-02 | Duplicate feature included — creates copy as draft, switches to Drafts tab on success |
-| 2026-03-15 | 03-03 | File upload uses admin client for storage — consistent with avatar/logo upload patterns |
-| 2026-03-15 | 03-03 | Storage path: {user_id}/{project_id}/{timestamp}-{filename} — prevents collisions, enables folder cleanup |
-| 2026-03-15 | 03-03 | PortfolioGallery returns null on empty projects — no placeholder on public profiles |
-| 2026-03-15 | 03-04 | company_profiles joined via !inner in Supabase — ensures only jobs with a valid company are returned |
-| 2026-03-15 | 03-04 | JobDetail shared component used in inline expand and full detail page — avoids duplication |
-| 2026-03-15 | 03-04 | JobPosting JSON-LD built from server-only data via JSON.stringify — standard Next.js pattern for structured data |
-| 2026-03-15 | 03-04 | Bookmark toggle checks for existing row then inserts/deletes — clean toggle without UPSERT |
-| 2026-03-15 | 03-05 | Meilisearch client exports null when env vars missing — allows build without Meilisearch running |
-| 2026-03-15 | 03-05 | Search API falls back to Supabase ILIKE on title+description when Meilisearch not configured |
-| 2026-03-15 | 03-05 | Job board dual-mode: search results when active, direct /api/jobs when idle (avoids empty results on fresh Meilisearch index) |
-| 2026-03-15 | 03-06 | SRCH-03 enforced at API level: is_kyc_verified=true AND is_profile_complete=true always applied to freelancer search |
-| 2026-03-15 | 03-06 | Skills filter uses @> array containment (AND match) — freelancer must have ALL requested skills |
-| 2026-03-15 | 03-06 | Rating field returns null placeholder — wired in Phase 6 when reviews system ships |
-| 2026-03-15 | 03-06 | portfolio_count fetched via separate .in() query — avoids complex subquery in main freelancer select |
-| 2026-03-15 | 03-07 | Human sign-off approved — Phase 3 Job Listings & Search complete, Phase 4 Application Workflow ready to begin |
+| 2026-03-14 | 01-01 | packages/database exports stub that throws until Supabase env vars set |
+| 2026-03-14 | 01-01 | DM Sans via Google Fonts @import in globals.css |
+| 2026-03-14 | 01-02 | Used @supabase/ssr for Next.js App Router SSR cookie-based sessions |
+| 2026-03-14 | 01-02 | Avatars bucket public for reads |
+| 2026-03-14 | 01-02 | Auth trigger defaults role to freelancer |
+| 2026-03-14 | 01-03 | remember-me uses client-side fh_remember cookie (7d/30d) |
+| 2026-03-14 | 01-03 | ResetPasswordForm dual-mode via prop |
+| 2026-03-14 | 01-04 | Company name hidden on /companies/[slug] — semi-anonymous design |
+| 2026-03-14 | 01-04 | Company logo stored at {user_id}/company-logo.{ext} in avatars bucket |
+| 2026-03-14 | 01-05 | Country hardcoded to Algeria |
+| 2026-03-14 | 01-05 | FREE-02 deferred to Phase 3 |
+| 2026-03-14 | 01-05 | Avatar at {user_id}/avatar.{ext}, existing removed before re-upload |
+| 2026-03-14 | 01-05 | Supabase query type inference broken — explicit casts as workaround |
+| 2026-03-14 | 01-06 | Human verification approved — Phase 1 complete |
+| 2026-03-14 | 02-01 | KYC-06/KYC-07 (expiry) NOT implemented — KYC is permanent |
+| 2026-03-14 | 02-01 | kyc_submissions UNIQUE(freelancer_id) — resubmissions update same record |
+| 2026-03-14 | 02-01 | kyc-documents bucket private (public:false) |
+| 2026-03-14 | 02-02 | Auto-save on file select |
+| 2026-03-14 | 02-02 | Wizard resume from initialDocuments prop |
+| 2026-03-14 | 02-03 | Untyped admin client bypasses Supabase type inference bug |
+| 2026-03-14 | 02-04 | Resend SDK with graceful fallback when API key not set |
+| 2026-03-14 | 02-04 | KYC gate uses browse-freely approach (amber banner) |
+| 2026-03-14 | 02-05 | Phase 2 human sign-off approved |
+| 2026-03-15 | 03-01 | milestones typed as JSONB array for Phase 5 payments |
+| 2026-03-15 | 03-01 | Portfolio storage bucket public:true |
+| 2026-03-15 | 03-02 | Single scrollable JobForm with inline type-selector |
+| 2026-03-15 | 03-02 | Screening questions via delete + re-insert on PUT |
+| 2026-03-15 | 03-03 | File upload uses admin client for storage |
+| 2026-03-15 | 03-03 | Storage path: {user_id}/{project_id}/{timestamp}-{filename} |
+| 2026-03-15 | 03-04 | company_profiles joined via !inner in Supabase |
+| 2026-03-15 | 03-04 | JobDetail shared component for inline expand + detail page |
+| 2026-03-15 | 03-04 | Bookmark toggle via check + insert/delete |
+| 2026-03-15 | 03-05 | Meilisearch client exports null when env vars missing |
+| 2026-03-15 | 03-05 | Search falls back to ILIKE when Meilisearch not configured |
+| 2026-03-15 | 03-06 | SRCH-03 enforced at API level: is_kyc_verified + is_profile_complete |
+| 2026-03-15 | 03-06 | Skills filter uses @> array containment (AND match) |
+| 2026-03-15 | 03-07 | Phase 3 human sign-off approved |
+
+</details>
 
 ---
 
-## Performance Metrics
+## Blockers/Concerns
 
-| Phase-Plan | Duration | Tasks | Files |
-|------------|----------|-------|-------|
-| 01-01 | 22min | 2 | 21 |
-| 01-02 | 6min | 2 | 10 |
-| 01-03 | 14min | 2 | 17 |
-| 01-04 | 15min | 2 | 7 |
-| 01-05 | 8min | 2 | 7 |
-| 01-06 | ~61min | 2 | 0 |
-| 02-01 | 2min | 2 | 3 |
-| 02-02 | 8min | 2 | 6 |
-| 02-03 | 8min | 2 | 8 |
-| 02-04 | 5min | 2 | 8 |
-| 02-05 | 2min | 2 | 0 |
-| 03-01 | 2min | 2 | 3 |
-| 03-02 | 6min | 2 | 7 |
-| 03-03 | 6min | 2 | 7 |
-| 03-04 | 9min | 2 | 11 |
-| 03-05 | 8min | 2 | 11 |
-| 03-06 | 4min | 2 | 4 |
-| 03-07 | ~4min | 2 | 0 |
+None yet.
+
+---
 
 ## Next Step
 
-v2.0 milestone started — Infrastructure Migration. M1 Phases 1-3 complete. Phases 4-8 paused until Supabase migration finishes.
+Ready to plan Phase 9 (Drizzle Schema & Database Package).
 
 ---
 
 ## Last Session
 
-**Stopped at:** v2.0 milestone initialization — defining requirements and roadmap
+**Stopped at:** v2.0 roadmap created — Phases 9-15 defined
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (v2.0 milestone started — Infrastructure Migration)*
+*Last updated: 2026-03-15 (v2.0 roadmap created)*
