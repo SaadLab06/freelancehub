@@ -77,6 +77,10 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-15 | 03-03 | File upload uses admin client for storage — consistent with avatar/logo upload patterns |
 | 2026-03-15 | 03-03 | Storage path: {user_id}/{project_id}/{timestamp}-{filename} — prevents collisions, enables folder cleanup |
 | 2026-03-15 | 03-03 | PortfolioGallery returns null on empty projects — no placeholder on public profiles |
+| 2026-03-15 | 03-04 | company_profiles joined via !inner in Supabase — ensures only jobs with a valid company are returned |
+| 2026-03-15 | 03-04 | JobDetail shared component used in inline expand and full detail page — avoids duplication |
+| 2026-03-15 | 03-04 | JobPosting JSON-LD built from server-only data via JSON.stringify — standard Next.js pattern for structured data |
+| 2026-03-15 | 03-04 | Bookmark toggle checks for existing row then inserts/deletes — clean toggle without UPSERT |
 | 2026-03-15 | 03-05 | Meilisearch client exports null when env vars missing — allows build without Meilisearch running |
 | 2026-03-15 | 03-05 | Search API falls back to Supabase ILIKE on title+description when Meilisearch not configured |
 | 2026-03-15 | 03-05 | Job board dual-mode: search results when active, direct /api/jobs when idle (avoids empty results on fresh Meilisearch index) |

@@ -43,9 +43,9 @@
 - [x] **JOBS-01**: Company can create a fixed-price job (title, description, budget, milestones, deadline)
 - [x] **JOBS-02**: Company can create an hourly job (title, description, hourly rate range, hrs/week, duration)
 - [x] **JOBS-03**: Company can create a monthly salary job (title, description, monthly rate, duration, trial period)
-- [ ] **JOBS-04**: All jobs are publicly browseable by all users (verified and unverified)
+- [x] **JOBS-04**: All jobs are publicly browseable by all users (verified and unverified)
 - [x] **JOBS-05**: Company can add up to 5 screening questions to a job posting
-- [ ] **JOBS-06**: Job detail page includes Google for Jobs (JobPosting JSON-LD structured data)
+- [x] **JOBS-06**: Job detail page includes Google for Jobs (JobPosting JSON-LD structured data)
 
 ### Search & Discovery
 
