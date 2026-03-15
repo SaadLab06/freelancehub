@@ -2,19 +2,20 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-14)
+See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** Phase 4 — Application Workflow (apply, Kanban dashboard, screening questions)
+**Current focus:** v2.0 Infrastructure Migration — Replace Supabase with Drizzle + Auth.js + AWS RDS + S3
 
 ---
 
 ## Current Status
 
-**Milestone:** M1 — MVP Build
-**Phase:** 3 of 8 — Complete
-**Current Plan:** Not started
-**Overall progress:** ████████████ 56%
+**Milestone:** v2.0 — Infrastructure Migration
+**Phase:** Not started (defining requirements)
+**Current Plan:** —
+**Overall progress:** ░░░░░░░░░░ 0%
+**Last activity:** 2026-03-15 — Milestone v2.0 started
 
 ---
 
@@ -117,15 +118,15 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 ## Next Step
 
-Phase 3 complete (plans 01-06) — Job schema, job CRUD, portfolio, job board, Meilisearch search, and freelancer search all done. Continue with Phase 4 Application Workflow.
+v2.0 milestone started — Infrastructure Migration. M1 Phases 1-3 complete. Phases 4-8 paused until Supabase migration finishes.
 
 ---
 
 ## Last Session
 
-**Stopped at:** 03-07 complete — human sign-off approved, Phase 3 done, advancing to Phase 4
-**Timestamp:** 2026-03-15T01:04:50Z
+**Stopped at:** v2.0 milestone initialization — defining requirements and roadmap
+**Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 3 Plan 06 complete — Phase 3 done)*
+*Last updated: 2026-03-15 (v2.0 milestone started — Infrastructure Migration)*
