@@ -104,7 +104,9 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
   2. Private file uploads (KYC documents) are stored in S3 and accessible only via time-limited presigned URLs
   3. All 5 upload API routes (avatar, logo, KYC docs, portfolio files) use the S3 SDK instead of Supabase Storage
   4. Existing uploaded files are accessible through the new URL scheme
-**Plans**: TBD
+**Plans**: 2 plans
+  - [ ] 11-01-PLAN.md — Create @freelancehub/storage package with S3 client, upload, delete, presign, URL helpers
+  - [ ] 11-02-PLAN.md — Migrate all 6 storage routes from Supabase Storage to @freelancehub/storage
 
 ### Phase 12: Auth Migration
 **Goal**: Auth.js v5 handles all authentication flows with database sessions stored in PostgreSQL via Drizzle adapter
@@ -166,7 +168,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
 | 9. Drizzle Schema & Database Package | 4/4 | Complete    | 2026-03-15 | 2026-03-15 |
 | 10. API Route Migration | 4/4 | Complete    | 2026-03-15 | - |
-| 11. Storage Migration | v2.0 | 0/? | Not started | - |
+| 11. Storage Migration | v2.0 | 0/2 | Planned | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
 | 13. Authorization Layer | v2.0 | 0/? | Not started | - |
 | 14. Database Hosting | v2.0 | 0/? | Not started | - |
@@ -174,4 +176,4 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-15 — Phase 10 planned (4 plans, 2 waves: auth helper + profiles, then jobs/KYC/portfolio in parallel)*
+*Last updated: 2026-03-15 — Phase 11 planned (2 plans, 2 waves: storage package, then route migration)*
