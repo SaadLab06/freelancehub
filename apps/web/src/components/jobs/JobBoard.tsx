@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import type { JobListing } from '@freelancehub/database'
+import type { JobListing, JobType } from '@freelancehub/database'
 import JobListRow from './JobListRow'
 import JobSearchBar, { type SearchHit } from './JobSearchBar'
 import JobFilters, { type FilterState } from './JobFilters'
@@ -204,7 +204,8 @@ export default function JobBoard({ isFreelancer, isKycVerified, initialQuery = '
                   ? job
                   : {
                       ...job,
-                      status: 'published',
+                      job_type: job.job_type as JobType,
+                      status: 'published' as const,
                       company_slug: '',
                       company_id: '',
                       deadline: null,

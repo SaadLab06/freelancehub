@@ -9,9 +9,15 @@ export const metadata = {
   description: 'Browse available jobs from top companies. Find fixed-price, hourly, and monthly contract opportunities.',
 }
 
-export default async function JobsPage() {
+interface JobsPageProps {
+  searchParams: Promise<Record<string, string>>
+}
+
+export default async function JobsPage({ searchParams }: JobsPageProps) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
+
+  const params = await searchParams
 
   // Determine if current user is an unverified freelancer
   let isFreelancer = false
@@ -31,6 +37,16 @@ export default async function JobsPage() {
   }
 
   const showKycGate = isFreelancer && !isKycVerified
+
+  // Extract initial filter state from URL search params
+  const initialQuery = params.q ?? ''
+  const initialFilters = {
+    type: params.type ?? 'all',
+    skills: params.skills ? params.skills.split(',').filter(Boolean) : [],
+    country: params.country ?? '',
+    budgetMin: params.budget_min ?? '',
+    budgetMax: params.budget_max ?? '',
+  }
 
   return (
     <div className="min-h-screen bg-neutral-50">
@@ -69,7 +85,12 @@ export default async function JobsPage() {
           </div>
         )}
 
-        <JobBoard isFreelancer={isFreelancer} isKycVerified={isKycVerified} />
+        <JobBoard
+          isFreelancer={isFreelancer}
+          isKycVerified={isKycVerified}
+          initialQuery={initialQuery}
+          initialFilters={initialFilters}
+        />
       </main>
     </div>
   )
