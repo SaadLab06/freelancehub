@@ -119,7 +119,11 @@ Auth Migration (12), Authorization Layer (13), and Database Hosting (14) were dr
   1. PROJECT.md and CLAUDE.md accurately describe the hybrid architecture (Drizzle ORM + Supabase Auth/RLS/Realtime + AWS S3)
   2. No dead migration-related code or stale TODO comments referencing Auth.js/RDS migration remain
   3. `pnpm build` passes cleanly with the hybrid dependency set
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 12-01-PLAN.md — Update PROJECT.md and CLAUDE.md for hybrid architecture
+- [ ] 12-02-PLAN.md — Clean stale migration comments + verify build
 
 ## Progress
 
@@ -141,7 +145,7 @@ Auth Migration (12), Authorization Layer (13), and Database Hosting (14) were dr
 | ~~12. Auth Migration~~ | v2.0 | - | Dropped | 2026-03-15 |
 | ~~13. Authorization Layer~~ | v2.0 | - | Dropped | 2026-03-15 |
 | ~~14. Database Hosting~~ | v2.0 | - | Dropped | 2026-03-15 |
-| 12. Finalize Hybrid Architecture | v2.0 | 0/? | Not started | - |
+| 12. Finalize Hybrid Architecture | v2.0 | 0/2 | Not started | - |
 
 ---
 *Roadmap created: 2026-03-14*
