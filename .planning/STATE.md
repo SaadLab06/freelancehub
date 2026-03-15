@@ -51,6 +51,9 @@ Recent decisions affecting current work (full log below):
 - [10-03]: KYC submit route no longer needs admin client — Drizzle db has full table access (no RLS), updateKycSubmissionStatus works directly
 - [10-03]: getKycQueue uses single LEFT JOIN (submissions + freelancer_profiles + users) replacing dual Supabase queries
 - [10-03]: KycSubmissionWithFreelancer type moved to packages/database/src/queries/kyc.ts and re-exported from admin/kyc route
+- [10-02]: generateSlug stays in company/jobs/route.ts — slug generation is application logic, not a query concern
+- [10-02]: searchJobsFallback totalHits = hits.length — matches original Supabase fallback behavior (no count query)
+- [10-02]: toggleBookmark accepts freelancerId (user.id) and resolves profile internally — keeps route handlers thin
 - [10-01]: Auth helper keeps Supabase auth — getCurrentUser() wraps supabase.auth.getUser(), Phase 12 migrates auth
 - [10-01]: searchFreelancers uses sql template literal for @> text[] containment — Drizzle arrayContains targets JSONB not text[]
 - [10-01]: Query function pattern established: functionName(db, TypedInput) returning explicit interfaces, list queries return { data, total, hasMore }
