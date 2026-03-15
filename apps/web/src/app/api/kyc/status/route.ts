@@ -1,40 +1,26 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import type { KycDocument, KycSubmission } from '@freelancehub/database'
+import { getCurrentUser } from '@/lib/auth/session'
+import { db, getUserRole, getKycSubmission, getKycDocuments } from '@freelancehub/database'
 
 export async function GET() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  // Check freelancer role
-  const { data: userRecord } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .single() as { data: { role: string } | null, error: unknown }
-
-  if (!userRecord || userRecord.role !== 'freelancer') {
+  const userRole = await getUserRole(db, { id: user.id })
+  if (!userRole || userRole.role !== 'freelancer') {
     return NextResponse.json({ error: 'Only freelancers can access KYC status' }, { status: 403 })
   }
 
-  const { data: submission } = await supabase
-    .from('kyc_submissions')
-    .select('*')
-    .eq('freelancer_id', user.id)
-    .single() as { data: KycSubmission | null, error: unknown }
+  const submission = await getKycSubmission(db, { freelancerId: user.id })
 
   if (!submission) {
     return NextResponse.json({ submission: null, documents: [] })
   }
 
-  const { data: documents } = await supabase
-    .from('kyc_documents')
-    .select('*')
-    .eq('submission_id', submission.id) as { data: KycDocument[] | null, error: unknown }
+  const documents = await getKycDocuments(db, { submissionId: submission.id })
 
   return NextResponse.json({
     submission,
-    documents: documents || [],
+    documents,
   })
 }
