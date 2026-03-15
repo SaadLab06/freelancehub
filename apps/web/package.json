@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@freelancehub/database": "workspace:*",
+    "@freelancehub/storage": "workspace:*",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",
     "meilisearch": "^0.47.0",

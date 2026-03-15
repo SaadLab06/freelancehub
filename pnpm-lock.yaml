@@ -26,6 +26,9 @@ importers:
       '@freelancehub/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@freelancehub/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
       '@supabase/ssr':
         specifier: ^0.6.1
         version: 0.6.1(@supabase/supabase-js@2.99.1)
