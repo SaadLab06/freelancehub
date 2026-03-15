@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Phase 10 — API Route Migration (Plan 01 complete, Plans 02-04 remaining)
+**Current focus:** v2.0 Phase 10 — API Route Migration (COMPLETE — all 4 plans done)
 
 ---
 
@@ -13,9 +13,9 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 10 of 15 (API Route Migration)
-**Current Plan:** 10-01 complete (4 plans total, 2 waves) — Plans 02-04 ready to execute
-**Overall progress:** █████████████░░░░░░░ 62% (M1 18/18 plans, v2.0 Phase 9 complete, Phase 10 Plan 01 complete)
-**Last activity:** 2026-03-15 — Phase 10 Plan 01 complete (auth helper + query infrastructure + 4 routes migrated)
+**Current Plan:** 10-04 complete (4/4 plans, Phase 10 COMPLETE)
+**Overall progress:** ██████████████░░░░░░ 68% (M1 18/18 plans, v2.0 Phases 9-10 complete, Phase 11 next)
+**Last activity:** 2026-03-15 — Phase 10 Plan 04 complete (portfolio query module + 6 routes migrated, full migration verified)
 
 ---
 
@@ -32,7 +32,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 | 7 | Admin & CRM | Admin dashboard, KYC queue, Bitrix24 sync | Paused |
 | 8 | SEO & i18n | SSR optimization, Google for Jobs, FR/AR/EN | Paused |
 | 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | Complete |
-| 10 | API Route Migration | Convert 30+ routes to Drizzle queries | In Progress (1/4 plans) |
+| 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Complete |
 | 11 | Storage Migration | Supabase Storage to AWS S3 | Not started |
 | 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
 | 13 | Authorization Layer | Remove RLS, add app-layer guards | Not started |
@@ -45,6 +45,12 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [10-04]: getPortfolioProjectOwned returns null for both missing and unauthorized — prevents project id enumeration
+- [10-04]: Storage adminClient retained with Phase 11 comment in 6 upload routes — explicit scope boundary
+- [10-04]: meilisearch fullReindex() internal Supabase usage acceptable — only route handler required migration
+- [10-03]: KYC submit route no longer needs admin client — Drizzle db has full table access (no RLS), updateKycSubmissionStatus works directly
+- [10-03]: getKycQueue uses single LEFT JOIN (submissions + freelancer_profiles + users) replacing dual Supabase queries
+- [10-03]: KycSubmissionWithFreelancer type moved to packages/database/src/queries/kyc.ts and re-exported from admin/kyc route
 - [10-01]: Auth helper keeps Supabase auth — getCurrentUser() wraps supabase.auth.getUser(), Phase 12 migrates auth
 - [10-01]: searchFreelancers uses sql template literal for @> text[] containment — Drizzle arrayContains targets JSONB not text[]
 - [10-01]: Query function pattern established: functionName(db, TypedInput) returning explicit interfaces, list queries return { data, total, hasMore }
@@ -121,15 +127,15 @@ None yet.
 
 ## Next Step
 
-Execute Phase 10 Plan 02 (KYC + jobs routes migration) — Wave 1 continues. `/gsd:execute-phase 10`
+Execute Phase 11 (Storage Migration — Supabase Storage to AWS S3). `/gsd:execute-phase 11`
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 10-01-PLAN.md
+**Stopped at:** Completed 10-04-PLAN.md (Phase 10 complete)
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 10 Plan 01 complete — auth helper, query infrastructure, 4 routes migrated to Drizzle; pnpm build passes)*
+*Last updated: 2026-03-15 (Phase 10 complete — all 4 plans done; 30+ routes migrated to Drizzle, zero supabase.from() data calls remain, pnpm build passes)*

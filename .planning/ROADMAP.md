@@ -56,7 +56,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 **Milestone Goal:** Replace all Supabase dependencies with Drizzle ORM + Auth.js v5 + AWS RDS PostgreSQL + AWS S3. Zero Supabase code remaining.
 
 - [x] **Phase 9: Drizzle Schema & Database Package** - Rewrite packages/database with Drizzle ORM schema and type-safe exports
-- [ ] **Phase 10: API Route Migration** - Convert all 30+ API routes from Supabase client to Drizzle queries
+- [x] **Phase 10: API Route Migration** - Convert all 30+ API routes from Supabase client to Drizzle queries (completed 2026-03-15)
 - [ ] **Phase 11: Storage Migration** - Replace Supabase Storage with AWS S3 (CloudFront public, presigned private)
 - [ ] **Phase 12: Auth Migration** - Replace Supabase Auth with Auth.js v5 (Credentials + Google OAuth, DB sessions)
 - [ ] **Phase 13: Authorization Layer** - Remove RLS policies, implement app-layer authorization guards
@@ -165,7 +165,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 7. Admin & CRM | M1 | 0/? | Paused | - |
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
 | 9. Drizzle Schema & Database Package | 4/4 | Complete    | 2026-03-15 | 2026-03-15 |
-| 10. API Route Migration | 1/4 | In Progress|  | - |
+| 10. API Route Migration | 4/4 | Complete   | 2026-03-15 | - |
 | 11. Storage Migration | v2.0 | 0/? | Not started | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
 | 13. Authorization Layer | v2.0 | 0/? | Not started | - |
