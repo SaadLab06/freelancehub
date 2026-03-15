@@ -74,7 +74,11 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
   2. `packages/database` exports Drizzle-inferred types ($inferSelect/$inferInsert) for all entities
   3. A Drizzle client connects to PostgreSQL via pg.Pool and can execute a basic query
   4. Existing manual TypeScript interfaces in the codebase are replaced by Drizzle-inferred types
-**Plans**: TBD
+**Plans**:
+  - [x] 09-01: Install Drizzle ORM deps + define all 12 table schemas (7 schema files)
+  - 09-02: Drizzle relations, pg.Pool client, drizzle-kit config
+  - 09-03: Replace manual TS interfaces with Drizzle-inferred types, update all imports
+  - 09-04: Build verification + human sign-off
 
 ### Phase 10: API Route Migration
 **Goal**: Every API route uses Drizzle query functions instead of Supabase `.from().select()` calls
@@ -156,7 +160,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 6. Messaging & Reviews | M1 | 0/? | Paused | - |
 | 7. Admin & CRM | M1 | 0/? | Paused | - |
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
-| 9. Drizzle Schema & Database Package | v2.0 | 0/? | Not started | - |
+| 9. Drizzle Schema & Database Package | v2.0 | 1/4 | In progress | - |
 | 10. API Route Migration | v2.0 | 0/? | Not started | - |
 | 11. Storage Migration | v2.0 | 0/? | Not started | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
@@ -166,4 +170,4 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-15 -- v2.0 milestone roadmap defined (Phases 9-15)*
+*Last updated: 2026-03-15 -- 09-01 complete (Drizzle schema for all 12 tables)*
