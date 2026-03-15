@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** Phase 3 — Job Listings & Search (job posting, Meilisearch, browse/filter)
+**Current focus:** Phase 4 — Application Workflow (apply, Kanban dashboard, screening questions)
 
 ---
 
 ## Current Status
 
 **Milestone:** M1 — MVP Build
-**Phase:** 3 of 8 — In Progress
-**Current Plan:** 03-05 (complete)
-**Overall progress:** ██████████ 52%
+**Phase:** 3 of 8 — Complete
+**Current Plan:** 03-06 (complete) — Phase 3 done, advancing to Phase 4
+**Overall progress:** ████████████ 56%
 
 ---
 
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 |---|-------|------|--------|
 | 1 | Foundation | Auth, company/freelancer profiles, monorepo setup | ● Complete |
 | 2 | KYC System | Document upload, admin review queue, verification gates | ● Complete |
-| 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | ◑ In Progress |
+| 3 | Job Listings & Search | Job posting (3 types), Meilisearch, browse/filter | ● Complete |
 | 4 | Application Workflow | Apply, Kanban dashboard, screening questions, analytics | ○ Pending |
 | 5 | Contracts & Payments | Stripe Connect, escrow, milestones, hourly, salary billing | ○ Pending |
 | 6 | Messaging & Reviews | In-app messaging, bidirectional reviews, ratings | ○ Pending |
@@ -84,6 +84,10 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-15 | 03-05 | Meilisearch client exports null when env vars missing — allows build without Meilisearch running |
 | 2026-03-15 | 03-05 | Search API falls back to Supabase ILIKE on title+description when Meilisearch not configured |
 | 2026-03-15 | 03-05 | Job board dual-mode: search results when active, direct /api/jobs when idle (avoids empty results on fresh Meilisearch index) |
+| 2026-03-15 | 03-06 | SRCH-03 enforced at API level: is_kyc_verified=true AND is_profile_complete=true always applied to freelancer search |
+| 2026-03-15 | 03-06 | Skills filter uses @> array containment (AND match) — freelancer must have ALL requested skills |
+| 2026-03-15 | 03-06 | Rating field returns null placeholder — wired in Phase 6 when reviews system ships |
+| 2026-03-15 | 03-06 | portfolio_count fetched via separate .in() query — avoids complex subquery in main freelancer select |
 
 ---
 
@@ -107,18 +111,19 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 03-03 | 6min | 2 | 7 |
 | 03-04 | 9min | 2 | 11 |
 | 03-05 | 8min | 2 | 11 |
+| 03-06 | 4min | 2 | 4 |
 
 ## Next Step
 
-Phase 3 Plan 05 complete — Meilisearch search integration + filter bar with URL sync is in place. Phase 3 is now complete (plans 01-05). Continue with Phase 4 Application Workflow.
+Phase 3 complete (plans 01-06) — Job schema, job CRUD, portfolio, job board, Meilisearch search, and freelancer search all done. Continue with Phase 4 Application Workflow.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 03-05-PLAN.md
-**Timestamp:** 2026-03-15T00:47:00Z
+**Stopped at:** Completed 03-06-PLAN.md
+**Timestamp:** 2026-03-15T00:57:11Z
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 3 Plan 05 complete)*
+*Last updated: 2026-03-15 (Phase 3 Plan 06 complete — Phase 3 done)*

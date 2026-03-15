@@ -50,8 +50,8 @@
 ### Search & Discovery
 
 - [x] **SRCH-01**: Freelancer can search and filter jobs (keyword, type, budget, skills, country)
-- [ ] **SRCH-02**: Company can search and filter freelancers (skills, availability, experience, rating)
-- [ ] **SRCH-03**: Unverified freelancers are invisible in company freelancer search results
+- [x] **SRCH-02**: Company can search and filter freelancers (skills, availability, experience, rating)
+- [x] **SRCH-03**: Unverified freelancers are invisible in company freelancer search results
 - [x] **SRCH-04**: Freelancer can save/bookmark job listings
 
 ### Applications
