@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 11 of 15 (Storage Migration)
-**Current Plan:** Plan 02 complete (Phase 11 complete)
+**Current Plan:** Not started
 **Overall progress:** ███████████████░░░░░ 73% (M1 18/18 plans, v2.0 Phases 9-11 complete)
 **Last activity:** 2026-03-15 — Phase 11 Plan 02 complete (all 6 API routes migrated to S3, zero Supabase Storage imports, pnpm build passes)
 
