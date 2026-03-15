@@ -83,6 +83,9 @@ export async function fullReindex(): Promise<number> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
 
+  // fullReindex uses Supabase JS client for bulk fetch with nested join.
+  // This is intentional — Supabase's nested select syntax is more ergonomic
+  // for this one-off admin operation than a manual Drizzle join.
   const adminClient = createSupabaseClient(supabaseUrl, serviceRoleKey)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
