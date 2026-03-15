@@ -3,7 +3,7 @@
 ## Milestones
 
 - [x] **M1 — MVP Core** - Phases 1-3 complete, Phases 4-8 paused
-- [ ] **v2.0 — Infrastructure Migration** - Phases 9-15 (in progress)
+- [ ] **v2.0 — Infrastructure Migration** - Phases 9-12 (hybrid: Drizzle + Supabase Auth + S3)
 
 ## Phases
 
@@ -53,15 +53,15 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 ## v2.0 — Infrastructure Migration
 
-**Milestone Goal:** Replace all Supabase dependencies with Drizzle ORM + Auth.js v5 + AWS RDS PostgreSQL + AWS S3. Zero Supabase code remaining.
+**Milestone Goal:** Hybrid architecture — Drizzle ORM for type-safe data access + AWS S3 for file storage, while retaining Supabase Auth, RLS, Realtime, and PostgreSQL hosting.
 
 - [x] **Phase 9: Drizzle Schema & Database Package** - Rewrite packages/database with Drizzle ORM schema and type-safe exports
 - [x] **Phase 10: API Route Migration** - Convert all 30+ API routes from Supabase client to Drizzle queries (completed 2026-03-15)
 - [x] **Phase 11: Storage Migration** - Replace Supabase Storage with AWS S3 (CloudFront public, presigned private) (completed 2026-03-15)
-- [ ] **Phase 12: Auth Migration** - Replace Supabase Auth with Auth.js v5 (Credentials + Google OAuth, DB sessions)
-- [ ] **Phase 13: Authorization Layer** - Remove RLS policies, implement app-layer authorization guards
-- [ ] **Phase 14: Database Hosting** - Migrate from Supabase PostgreSQL to AWS RDS in same VPC as ECS
-- [ ] **Phase 15: Cleanup & Documentation** - Remove all Supabase imports, align docs to post-migration architecture
+- ~~Phase 12: Auth Migration~~ — Dropped (keeping Supabase Auth)
+- ~~Phase 13: Authorization Layer~~ — Dropped (keeping RLS)
+- ~~Phase 14: Database Hosting~~ — Dropped (keeping Supabase PostgreSQL)
+- [ ] **Phase 12: Finalize Hybrid Architecture** - Update docs, clean up dead migration code, verify hybrid stack consistency
 
 ## Phase Details
 
@@ -108,53 +108,22 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
   - [ ] 11-01-PLAN.md — Create @freelancehub/storage package with S3 client, upload, delete, presign, URL helpers
   - [ ] 11-02-PLAN.md — Migrate all 6 storage routes from Supabase Storage to @freelancehub/storage
 
-### Phase 12: Auth Migration
-**Goal**: Auth.js v5 handles all authentication flows with database sessions stored in PostgreSQL via Drizzle adapter
-**Depends on**: Phase 10
-**Requirements**: AUTM-01, AUTM-02, AUTM-03, AUTM-04, AUTM-05, AUTM-06
-**Success Criteria** (what must be TRUE):
-  1. User can sign up and log in with email/password (bcrypt-hashed) through Auth.js v5
-  2. User can log in with Google OAuth and a session is automatically created
-  3. Sessions are persisted in PostgreSQL (visible in sessions table) and survive browser restarts
-  4. Signup correctly assigns company or freelancer role and creates the corresponding profile record
-  5. Password reset flow works end-to-end via verification token + Resend email
-**Plans**: TBD
+### ~~Phase 12-14: Dropped~~
+Auth Migration (12), Authorization Layer (13), and Database Hosting (14) were dropped on 2026-03-15. Decision: keep Supabase Auth + RLS + PostgreSQL hosting. Rationale: Supabase Auth works well, RLS provides defense-in-depth alongside Drizzle queries, and Supabase-hosted PostgreSQL avoids unnecessary infrastructure complexity. Supabase Realtime remains available for future chat/notification features.
 
-### Phase 13: Authorization Layer
-**Goal**: Application-layer authorization replaces all PostgreSQL RLS policies with explicit, testable guards
-**Depends on**: Phase 12
-**Requirements**: ATHZ-01, ATHZ-02, ATHZ-03
+### Phase 12: Finalize Hybrid Architecture
+**Goal**: Documentation and codebase reflect the Drizzle + Supabase Auth + S3 hybrid architecture accurately
+**Depends on**: Phase 11
+**Requirements**: HYBR-01, HYBR-02, HYBR-03
 **Success Criteria** (what must be TRUE):
-  1. All 45+ RLS policies are removed from the PostgreSQL schema (no active policies remain)
-  2. Authorization helper functions enforce authentication, role checks, and ownership checks
-  3. Every API route uses explicit authorization guards before data access
-  4. Unauthorized requests return proper 401/403 responses (not database errors)
-**Plans**: TBD
-
-### Phase 14: Database Hosting
-**Goal**: Database runs on AWS RDS PostgreSQL with Drizzle Kit managing all schema migrations
-**Depends on**: Phase 13
-**Requirements**: HOST-01, HOST-02
-**Success Criteria** (what must be TRUE):
-  1. Application connects to AWS RDS PostgreSQL instance (not Supabase-hosted PostgreSQL)
-  2. Drizzle Kit generates and applies schema migrations (no Supabase CLI migration commands)
-  3. RDS instance is in the same VPC as the ECS Fargate deployment target
-**Plans**: TBD
-
-### Phase 15: Cleanup & Documentation
-**Goal**: Zero Supabase code remains in the codebase and all documentation reflects the post-migration architecture
-**Depends on**: Phase 14
-**Requirements**: CLNP-01, CLNP-02, CLNP-03
-**Success Criteria** (what must be TRUE):
-  1. Zero imports of `@supabase/ssr` or `@supabase/supabase-js` exist anywhere in the codebase
-  2. `pnpm build` succeeds with no Supabase packages in node_modules
-  3. PROJECT.md and CLAUDE.md accurately describe the Drizzle + Auth.js + AWS RDS + S3 architecture
-  4. No Supabase environment variables are referenced in application code
+  1. PROJECT.md and CLAUDE.md accurately describe the hybrid architecture (Drizzle ORM + Supabase Auth/RLS/Realtime + AWS S3)
+  2. No dead migration-related code or stale TODO comments referencing Auth.js/RDS migration remain
+  3. `pnpm build` passes cleanly with the hybrid dependency set
 **Plans**: TBD
 
 ## Progress
 
-**Execution Order:** 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15
+**Execution Order:** 9 -> 10 -> 11 -> 12 (Finalize)
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -166,14 +135,14 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 6. Messaging & Reviews | M1 | 0/? | Paused | - |
 | 7. Admin & CRM | M1 | 0/? | Paused | - |
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
-| 9. Drizzle Schema & Database Package | 4/4 | Complete    | 2026-03-15 | 2026-03-15 |
-| 10. API Route Migration | 4/4 | Complete    | 2026-03-15 | - |
-| 11. Storage Migration | 2/2 | Complete    | 2026-03-15 | - |
-| 12. Auth Migration | v2.0 | 0/? | Not started | - |
-| 13. Authorization Layer | v2.0 | 0/? | Not started | - |
-| 14. Database Hosting | v2.0 | 0/? | Not started | - |
-| 15. Cleanup & Documentation | v2.0 | 0/? | Not started | - |
+| 9. Drizzle Schema & Database Package | 4/4 | Complete | 2026-03-15 | 2026-03-15 |
+| 10. API Route Migration | 4/4 | Complete | 2026-03-15 | - |
+| 11. Storage Migration | 2/2 | Complete | 2026-03-15 | - |
+| ~~12. Auth Migration~~ | v2.0 | - | Dropped | 2026-03-15 |
+| ~~13. Authorization Layer~~ | v2.0 | - | Dropped | 2026-03-15 |
+| ~~14. Database Hosting~~ | v2.0 | - | Dropped | 2026-03-15 |
+| 12. Finalize Hybrid Architecture | v2.0 | 0/? | Not started | - |
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-15 — Phase 11 planned (2 plans, 2 waves: storage package, then route migration)*
+*Last updated: 2026-03-15 — Dropped phases 12-14 (Auth.js, RLS removal, RDS). Hybrid architecture: Drizzle + Supabase Auth/RLS + S3. Renumbered Phase 15 → Phase 12 (Finalize).*

@@ -5,17 +5,17 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Phase 11 — Storage Migration (Plan 02 complete — all 6 API routes migrated to S3)
+**Current focus:** v2.0 Phase 12 — Finalize Hybrid Architecture (Drizzle + Supabase Auth + S3)
 
 ---
 
 ## Current Status
 
 **Milestone:** v2.0 — Infrastructure Migration
-**Phase:** 11 of 15 (Storage Migration)
+**Phase:** 12 of 12 (Finalize Hybrid Architecture)
 **Current Plan:** Not started
-**Overall progress:** ███████████████░░░░░ 73% (M1 18/18 plans, v2.0 Phases 9-11 complete)
-**Last activity:** 2026-03-15 — Phase 11 Plan 02 complete (all 6 API routes migrated to S3, zero Supabase Storage imports, pnpm build passes)
+**Overall progress:** ██████████████████░░ 90% (M1 18/18 plans, v2.0 Phases 9-11 complete, 12-14 dropped)
+**Last activity:** 2026-03-15 — Dropped phases 12-14 (Auth.js, RLS removal, RDS). Keeping Supabase Auth + RLS + PostgreSQL. Hybrid architecture confirmed.
 
 ---
 
@@ -34,10 +34,10 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 | 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | Complete |
 | 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Complete |
 | 11 | Storage Migration | Supabase Storage to AWS S3 | Complete |
-| 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
-| 13 | Authorization Layer | Remove RLS, add app-layer guards | Not started |
-| 14 | Database Hosting | Supabase DB to AWS RDS | Not started |
-| 15 | Cleanup & Docs | Remove all Supabase code, update docs | Not started |
+| ~~12~~ | ~~Auth Migration~~ | ~~Supabase Auth to Auth.js v5~~ | Dropped |
+| ~~13~~ | ~~Authorization Layer~~ | ~~Remove RLS, add app-layer guards~~ | Dropped |
+| ~~14~~ | ~~Database Hosting~~ | ~~Supabase DB to AWS RDS~~ | Dropped |
+| 12 | Finalize Hybrid Architecture | Update docs, clean up dead migration code | Not started |
 
 ---
 
@@ -45,6 +45,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [v2.0]: ARCHITECTURE PIVOT — Hybrid stack: Drizzle ORM + Supabase Auth/RLS/Realtime + AWS S3. Dropped Auth.js (Phase 12), RLS removal (Phase 13), AWS RDS (Phase 14). Supabase stays for auth, authorization, DB hosting, and future Realtime.
 - [11-02]: Full S3 key stored as storage_path — new uploads store complete key (with prefix); existing Supabase records silently fail S3 delete (acceptable, files being decommissioned)
 - [11-02]: portfolio/[id] delete uses storage_path directly as S3 key — upload route stores full key, no prefix prepending needed
 - [11-01]: Lazy singleton S3Client via Proxy — env vars read at runtime not module load time, avoiding edge runtime failures
@@ -75,9 +76,9 @@ Recent decisions affecting current work (full log below):
 - [09-02]: pg.Pool max:10 per container (5 containers x 10 = 50 total, safe for RDS t3.medium)
 - [09-01]: reviewed_by FK has no onDelete — matches SQL migration, intentional (admin records preserved)
 - [v2.0]: Drizzle ORM over Prisma — 7KB bundle, TS-native types, no codegen
-- [v2.0]: Auth.js v5 over Supabase Auth — portable, Drizzle adapter, DB sessions
-- [v2.0]: AWS RDS over Aurora/Neon — same VPC as ECS, simpler pricing
-- [v2.0]: App-layer auth over RLS — portable and testable guards
+- [v2.0]: ~~Auth.js v5 over Supabase Auth~~ REVERSED — keeping Supabase Auth (works well, no risk)
+- [v2.0]: ~~AWS RDS over Aurora/Neon~~ REVERSED — keeping Supabase-hosted PostgreSQL
+- [v2.0]: ~~App-layer auth over RLS~~ REVERSED — keeping RLS as defense-in-depth
 
 <details>
 <summary>Full M1 decisions log (Phases 1-3)</summary>
@@ -136,15 +137,15 @@ None yet.
 
 ## Next Step
 
-Execute Phase 12 (Auth Migration — Supabase Auth to Auth.js v5). `/gsd:execute-phase 12`
+Plan and execute Phase 12 (Finalize Hybrid Architecture — docs, dead code cleanup). `/gsd:plan-phase 12`
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 11-02-PLAN.md — all 6 API routes migrated to S3, zero Supabase Storage imports in API routes, pnpm build passes
+**Stopped at:** Architecture pivot — dropped phases 12-14, confirmed hybrid Drizzle + Supabase Auth + S3 stack
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 11 Plan 02 complete — 6 API routes migrated from Supabase Storage to @freelancehub/storage S3; public files use CloudFront CDN URLs, private KYC uses presigned URLs)*
+*Last updated: 2026-03-15 (Architecture pivot: hybrid stack confirmed — Drizzle + Supabase Auth/RLS + S3. Phases 12-14 dropped, Phase 12 renumbered to Finalize Hybrid Architecture)*

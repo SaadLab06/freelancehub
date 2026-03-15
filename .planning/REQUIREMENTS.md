@@ -20,31 +20,31 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 - [x] **STOR-02**: Private file uploads (KYC documents) use AWS S3 with presigned URLs for admin access
 - [x] **STOR-03**: All 5 upload API routes are converted from Supabase Storage to S3
 
-### Authentication
+### ~~Authentication~~ — Dropped (keeping Supabase Auth)
 
-- [ ] **AUTM-01**: Auth.js v5 handles email/password signup and login with bcrypt-hashed passwords
-- [ ] **AUTM-02**: Auth.js v5 handles Google OAuth login with automatic session creation
-- [ ] **AUTM-03**: Sessions are stored in PostgreSQL via Drizzle adapter (not JWT)
-- [ ] **AUTM-04**: Custom signup route handles registration with role assignment (company/freelancer)
-- [ ] **AUTM-05**: Password reset works via verification tokens + Resend email
-- [ ] **AUTM-06**: Middleware enforces role-based route protection without per-request DB queries
+- ~~**AUTM-01**: Auth.js v5 handles email/password signup and login with bcrypt-hashed passwords~~
+- ~~**AUTM-02**: Auth.js v5 handles Google OAuth login with automatic session creation~~
+- ~~**AUTM-03**: Sessions are stored in PostgreSQL via Drizzle adapter (not JWT)~~
+- ~~**AUTM-04**: Custom signup route handles registration with role assignment (company/freelancer)~~
+- ~~**AUTM-05**: Password reset works via verification tokens + Resend email~~
+- ~~**AUTM-06**: Middleware enforces role-based route protection without per-request DB queries~~
 
-### Authorization
+### ~~Authorization~~ — Dropped (keeping RLS)
 
-- [ ] **ATHZ-01**: All RLS policies are removed from PostgreSQL (45+ policies disabled)
-- [ ] **ATHZ-02**: Application-layer authorization helpers enforce auth, role, and ownership checks
-- [ ] **ATHZ-03**: Every API route uses explicit authorization guards (no RLS safety net)
+- ~~**ATHZ-01**: All RLS policies are removed from PostgreSQL (45+ policies disabled)~~
+- ~~**ATHZ-02**: Application-layer authorization helpers enforce auth, role, and ownership checks~~
+- ~~**ATHZ-03**: Every API route uses explicit authorization guards (no RLS safety net)~~
 
-### Hosting
+### ~~Hosting~~ — Dropped (keeping Supabase PostgreSQL)
 
-- [ ] **HOST-01**: Database runs on AWS RDS PostgreSQL in same VPC as ECS Fargate
-- [ ] **HOST-02**: Drizzle Kit manages schema migrations (replacing Supabase CLI)
+- ~~**HOST-01**: Database runs on AWS RDS PostgreSQL in same VPC as ECS Fargate~~
+- ~~**HOST-02**: Drizzle Kit manages schema migrations (replacing Supabase CLI)~~
 
-### Cleanup
+### Hybrid Finalization
 
-- [ ] **CLNP-01**: Zero Supabase imports remain in codebase (`@supabase/ssr`, `@supabase/supabase-js`)
-- [ ] **CLNP-02**: PROJECT.md and CLAUDE.md accurately reflect the post-migration architecture
-- [ ] **CLNP-03**: `pnpm build` succeeds with no Supabase dependencies
+- [ ] **HYBR-01**: PROJECT.md and CLAUDE.md accurately describe the hybrid architecture (Drizzle ORM + Supabase Auth/RLS/Realtime + AWS S3)
+- [ ] **HYBR-02**: No dead migration-related code or stale TODO comments referencing Auth.js/RDS migration remain
+- [ ] **HYBR-03**: `pnpm build` passes cleanly with the hybrid dependency set
 
 ## Future Requirements
 
@@ -65,11 +65,13 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 | Feature | Reason |
 |---------|--------|
 | Data migration scripts | Test data only — clean start on new DB |
-| Supabase to RDS data transfer | No production users to migrate |
+| Supabase to RDS data transfer | Dropped — keeping Supabase PostgreSQL |
 | NestJS backend setup | Deferred to M1 Phase 4+ (after migration) |
 | Neon dev environment | Nice-to-have, not blocking migration |
 | PgBouncer connection pooling | Not needed until >20 ECS containers |
-| Terraform IaC for RDS | Can be done during HOST-01 or deferred |
+| Terraform IaC for RDS | Dropped — keeping Supabase PostgreSQL |
+| Auth.js v5 migration | Dropped — keeping Supabase Auth |
+| RLS policy removal | Dropped — RLS stays as defense-in-depth |
 
 ## Traceability
 
@@ -79,16 +81,17 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 | DBLR-04 | Phase 9 | Complete |
 | DBLR-02, DBLR-03 | Phase 10 | Pending |
 | STOR-01, STOR-02, STOR-03 | Phase 11 | Pending |
-| AUTM-01 to AUTM-06 | Phase 12 | Pending |
-| ATHZ-01, ATHZ-02, ATHZ-03 | Phase 13 | Pending |
-| HOST-01, HOST-02 | Phase 14 | Pending |
-| CLNP-01, CLNP-02, CLNP-03 | Phase 15 | Pending |
+| ~~AUTM-01 to AUTM-06~~ | ~~Phase 12~~ | Dropped |
+| ~~ATHZ-01, ATHZ-02, ATHZ-03~~ | ~~Phase 13~~ | Dropped |
+| ~~HOST-01, HOST-02~~ | ~~Phase 14~~ | Dropped |
+| HYBR-01, HYBR-02, HYBR-03 | Phase 12 (Finalize) | Pending |
 
 **Coverage:**
-- v2.0 requirements: 18 total
-- Mapped to phases: 18
+- v2.0 active requirements: 10 (4 DBLR + 3 STOR + 3 HYBR)
+- Dropped requirements: 11 (6 AUTM + 3 ATHZ + 2 HOST)
+- Mapped to phases: 10
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-15*
-*Last updated: 2026-03-15 after v2.0 milestone definition*
+*Last updated: 2026-03-15 — Dropped AUTM/ATHZ/HOST requirements (hybrid architecture pivot). Added HYBR requirements.*
