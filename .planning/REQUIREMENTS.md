@@ -43,8 +43,8 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 ### Hybrid Finalization
 
 - [x] **HYBR-01**: PROJECT.md and CLAUDE.md accurately describe the hybrid architecture (Drizzle ORM + Supabase Auth/RLS/Realtime + AWS S3)
-- [ ] **HYBR-02**: No dead migration-related code or stale TODO comments referencing Auth.js/RDS migration remain
-- [ ] **HYBR-03**: `pnpm build` passes cleanly with the hybrid dependency set
+- [x] **HYBR-02**: No dead migration-related code or stale TODO comments referencing Auth.js/RDS migration remain
+- [x] **HYBR-03**: `pnpm build` passes cleanly with the hybrid dependency set
 
 ## Future Requirements
 
