@@ -13,8 +13,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Milestone:** M1 — MVP Build
 **Phase:** 3 of 8 — In Progress
-**Current Plan:** 03-04
-**Overall progress:** █████████░ 46%
+**Current Plan:** 03-05 (complete)
+**Overall progress:** ██████████ 52%
 
 ---
 
@@ -77,6 +77,9 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-15 | 03-03 | File upload uses admin client for storage — consistent with avatar/logo upload patterns |
 | 2026-03-15 | 03-03 | Storage path: {user_id}/{project_id}/{timestamp}-{filename} — prevents collisions, enables folder cleanup |
 | 2026-03-15 | 03-03 | PortfolioGallery returns null on empty projects — no placeholder on public profiles |
+| 2026-03-15 | 03-05 | Meilisearch client exports null when env vars missing — allows build without Meilisearch running |
+| 2026-03-15 | 03-05 | Search API falls back to Supabase ILIKE on title+description when Meilisearch not configured |
+| 2026-03-15 | 03-05 | Job board dual-mode: search results when active, direct /api/jobs when idle (avoids empty results on fresh Meilisearch index) |
 
 ---
 
@@ -98,18 +101,20 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 03-01 | 2min | 2 | 3 |
 | 03-02 | 6min | 2 | 7 |
 | 03-03 | 6min | 2 | 7 |
+| 03-04 | 9min | 2 | 11 |
+| 03-05 | 8min | 2 | 11 |
 
 ## Next Step
 
-Phase 3 Plan 03 complete — freelancer portfolio system (CRUD API + management page + public gallery) is in place. Continue with Plan 03-04.
+Phase 3 Plan 05 complete — Meilisearch search integration + filter bar with URL sync is in place. Phase 3 is now complete (plans 01-05). Continue with Phase 4 Application Workflow.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 03-03-PLAN.md
-**Timestamp:** 2026-03-15T00:33:00Z
+**Stopped at:** Completed 03-05-PLAN.md
+**Timestamp:** 2026-03-15T00:47:00Z
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 3 Plan 03 complete)*
+*Last updated: 2026-03-15 (Phase 3 Plan 05 complete)*

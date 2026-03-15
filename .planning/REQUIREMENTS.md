@@ -17,9 +17,9 @@
 
 - [x] **COMP-01**: Company can complete profile (name, SIRET number, industry, description, logo)
 - [x] **COMP-02**: Company profile is publicly visible at `/companies/[slug]`
-- [ ] **COMP-03**: Company can post a job offer (fixed-price, hourly, or monthly salary type)
-- [ ] **COMP-04**: Company can edit and close job postings
-- [ ] **COMP-05**: Company can view all their active and past job postings in a dashboard
+- [x] **COMP-03**: Company can post a job offer (fixed-price, hourly, or monthly salary type)
+- [x] **COMP-04**: Company can edit and close job postings
+- [x] **COMP-05**: Company can view all their active and past job postings in a dashboard
 
 ### Freelancer Profile
 
@@ -49,7 +49,7 @@
 
 ### Search & Discovery
 
-- [ ] **SRCH-01**: Freelancer can search and filter jobs (keyword, type, budget, skills, country)
+- [x] **SRCH-01**: Freelancer can search and filter jobs (keyword, type, budget, skills, country)
 - [ ] **SRCH-02**: Company can search and filter freelancers (skills, availability, experience, rating)
 - [ ] **SRCH-03**: Unverified freelancers are invisible in company freelancer search results
 - [x] **SRCH-04**: Freelancer can save/bookmark job listings

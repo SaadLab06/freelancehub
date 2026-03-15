@@ -66,7 +66,7 @@ Plans:
 
 > **Note:** FREE-02 (freelancer portfolio media uploads — images, PDFs, links) is implemented in this phase alongside job listings, as portfolio samples are most relevant when freelancers are applying to jobs.
 
-**Plans:** 3/7 plans executed
+**Plans:** 5/7 plans executed
 
 Plans:
 - [ ] 03-01-PLAN.md — Database schema + TypeScript types for jobs, portfolio, bookmarks
