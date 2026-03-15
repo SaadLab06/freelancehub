@@ -13,9 +13,9 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 9 of 15 (Drizzle Schema & Database Package)
-**Current Plan:** 09-02 (Drizzle client setup — drizzle() instance + connection pool)
-**Overall progress:** ██████████░░░░░░░░░░ 50% (M1 18/18 plans, v2.0 1/4 plans)
-**Last activity:** 2026-03-15 — Plan 09-01 complete (Drizzle schema for all 12 tables)
+**Current Plan:** 09-04 (Migrate Supabase queries — TBD)
+**Overall progress:** ████████████░░░░░░░░ 55% (M1 18/18 plans, v2.0 3/4 plans)
+**Last activity:** 2026-03-15 — Plan 09-03 complete (Drizzle-inferred types, index.ts, consumer file fixes)
 
 ---
 
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 | 6 | Messaging & Reviews | In-app messaging, bidirectional reviews, ratings | Paused |
 | 7 | Admin & CRM | Admin dashboard, KYC queue, Bitrix24 sync | Paused |
 | 8 | SEO & i18n | SSR optimization, Google for Jobs, FR/AR/EN | Paused |
-| 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | In progress (1/4) |
+| 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | In progress (3/4) |
 | 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Not started |
 | 11 | Storage Migration | Supabase Storage to AWS S3 | Not started |
 | 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
@@ -45,9 +45,15 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [09-03]: KycAdminChecklistItem kept as string union — needed for Record<KycAdminChecklistItem, string> UI component pattern
+- [09-03]: Drizzle numeric() returns string | null — consumer code uses parseFloat() at display/compute sites
+- [09-03]: Removed Supabase Database generic from all client calls — transition to untyped Supabase client is correct for migration period
+- [09-03]: Date utility functions accept Date | string | null — Drizzle timestamps return Date, Supabase returns string
 - [09-01]: pgEnum for all role/status/type columns — compile-time safety over text with CHECK
 - [09-01]: title length CHECK not in Drizzle schema — enforced at application layer in API routes
 - [09-01]: users.id no defaultRandom() — PK provided by auth.users (Supabase), app-generated post-migration
+- [09-02]: Named relations used for kycSubmissions dual FK to users — prevents Drizzle ambiguous relation error
+- [09-02]: pg.Pool max:10 per container (5 containers x 10 = 50 total, safe for RDS t3.medium)
 - [09-01]: reviewed_by FK has no onDelete — matches SQL migration, intentional (admin records preserved)
 - [v2.0]: Drizzle ORM over Prisma — 7KB bundle, TS-native types, no codegen
 - [v2.0]: Auth.js v5 over Supabase Auth — portable, Drizzle adapter, DB sessions
@@ -111,15 +117,15 @@ None yet.
 
 ## Next Step
 
-Ready to execute Phase 9, Plan 09-02 (Drizzle client setup — drizzle() instance + connection pool).
+Ready to execute Phase 9, Plan 09-04.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 09-01-PLAN.md (Drizzle schema for all 12 tables)
+**Stopped at:** Completed 09-03-PLAN.md (Drizzle-inferred types, index.ts, consumer file fixes)
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (09-01 complete — Drizzle schema for all 12 tables)*
+*Last updated: 2026-03-15 (09-03 complete — Drizzle-inferred types replace manual interfaces; pnpm type-check passes)*
