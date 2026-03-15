@@ -85,7 +85,7 @@ Requirements for infrastructure migration. Each maps to roadmap phases.
 | ~~ATHZ-01, ATHZ-02, ATHZ-03~~ | ~~Phase 13~~ | Dropped |
 | ~~HOST-01, HOST-02~~ | ~~Phase 14~~ | Dropped |
 | HYBR-01 | Phase 12, Plan 01 | Complete |
-| HYBR-02, HYBR-03 | Phase 12, Plan 02 | Pending |
+| HYBR-02, HYBR-03 | Phase 12, Plan 02 | Complete |
 
 **Coverage:**
 - v2.0 active requirements: 10 (4 DBLR + 3 STOR + 3 HYBR)
