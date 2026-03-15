@@ -13,8 +13,8 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Milestone:** M1 — MVP Build
 **Phase:** 3 of 8 — In Progress
-**Current Plan:** 03-02
-**Overall progress:** ████████░░ 40%
+**Current Plan:** 03-04
+**Overall progress:** █████████░ 46%
 
 ---
 
@@ -71,6 +71,12 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 2026-03-15 | 03-01 | milestones typed as { title: string; amount: number }[] in JSONB — structured for Phase 5 milestone payments |
 | 2026-03-15 | 03-01 | Portfolio storage bucket public:true — portfolio content is publicly visible on freelancer profiles |
 | 2026-03-15 | 03-01 | RLS for portfolio_attachments uses JOIN to portfolio_projects — no direct user_id on attachments table |
+| 2026-03-15 | 03-02 | Single scrollable JobForm (not wizard) with inline type-selector cards adapting fields dynamically |
+| 2026-03-15 | 03-02 | Screening questions updated via delete-existing + re-insert on PUT — simpler than diffing |
+| 2026-03-15 | 03-02 | Duplicate feature included — creates copy as draft, switches to Drafts tab on success |
+| 2026-03-15 | 03-03 | File upload uses admin client for storage — consistent with avatar/logo upload patterns |
+| 2026-03-15 | 03-03 | Storage path: {user_id}/{project_id}/{timestamp}-{filename} — prevents collisions, enables folder cleanup |
+| 2026-03-15 | 03-03 | PortfolioGallery returns null on empty projects — no placeholder on public profiles |
 
 ---
 
@@ -90,18 +96,20 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 | 02-04 | 5min | 2 | 8 |
 | 02-05 | 2min | 2 | 0 |
 | 03-01 | 2min | 2 | 3 |
+| 03-02 | 6min | 2 | 7 |
+| 03-03 | 6min | 2 | 7 |
 
 ## Next Step
 
-Phase 3 Plan 01 complete — database schema and TypeScript types for all Phase 3 entities are in place. Continue with Plan 03-02.
+Phase 3 Plan 03 complete — freelancer portfolio system (CRUD API + management page + public gallery) is in place. Continue with Plan 03-04.
 
 ---
 
 ## Last Session
 
-**Stopped at:** Completed 03-01-PLAN.md
-**Timestamp:** 2026-03-15T00:22:00Z
+**Stopped at:** Completed 03-03-PLAN.md
+**Timestamp:** 2026-03-15T00:33:00Z
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 3 Plan 01 complete)*
+*Last updated: 2026-03-15 (Phase 3 Plan 03 complete)*
