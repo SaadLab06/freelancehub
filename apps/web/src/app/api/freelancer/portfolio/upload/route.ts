@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
-import type { FreelancerProfile, PortfolioAttachment } from '@freelancehub/database'
+import { db } from '@freelancehub/database'
+import {
+  getFreelancerByUserId,
+  getPortfolioProjectOwned,
+  insertPortfolioAttachment,
+} from '@freelancehub/database'
+import { getCurrentUser } from '@/lib/auth/session'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const ALLOWED_PDF_TYPE = 'application/pdf'
@@ -10,17 +15,11 @@ const MAX_PDF_SIZE = 10 * 1024 * 1024 // 10MB
 
 // POST /api/freelancer/portfolio/upload — upload file attachment to a portfolio project
 export async function POST(request: Request) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   // Verify freelancer role
-  const { data: profile } = await supabase
-    .from('freelancer_profiles')
-    .select('id')
-    .eq('user_id', user.id)
-    .single() as { data: Pick<FreelancerProfile, 'id'> | null, error: unknown }
-
+  const profile = await getFreelancerByUserId(db, { userId: user.id })
   if (!profile) return NextResponse.json({ error: 'Freelancer profile not found' }, { status: 404 })
 
   const formData = await request.formData()
@@ -52,21 +51,13 @@ export async function POST(request: Request) {
   }
 
   // Verify ownership of the project
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const projectQuery = supabase.from('portfolio_projects') as any
-  const { data: project, error: projectError } = await projectQuery
-    .select('id, freelancer_id')
-    .eq('id', projectId)
-    .single() as { data: { id: string; freelancer_id: string } | null, error: { message: string } | null }
-
-  if (projectError || !project) {
+  const project = await getPortfolioProjectOwned(db, { projectId, userId: user.id })
+  if (!project) {
     return NextResponse.json({ error: 'Project not found' }, { status: 404 })
-  }
-  if (project.freelancer_id !== user.id) {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
   // Use admin client for storage uploads (same pattern as avatar/logo uploads)
+  // Supabase Storage — will be migrated to S3 in Phase 11
   const adminClient = createAdminClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -74,7 +65,6 @@ export async function POST(request: Request) {
   )
 
   // Build storage path: {user_id}/{project_id}/{filename}
-  const ext = file.name.split('.').pop() || (isPdf ? 'pdf' : 'jpg')
   const timestamp = Date.now()
   const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
   const filePath = `${user.id}/${projectId}/${timestamp}-${sanitizedName}`
@@ -99,26 +89,19 @@ export async function POST(request: Request) {
   const attachmentType = isPdf ? 'pdf' : 'image'
 
   // Insert portfolio_attachments record
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const insertQuery = supabase.from('portfolio_attachments') as any
-  const { data: attachment, error: insertError } = await insertQuery
-    .insert({
-      project_id: projectId,
-      attachment_type: attachmentType,
-      storage_path: filePath,
-      url: publicUrl,
-      file_name: file.name,
-      file_size: file.size,
-      mime_type: file.type,
-    })
-    .select()
-    .single() as { data: PortfolioAttachment | null, error: { message: string } | null }
-
-  if (insertError) {
+  const attachment = await insertPortfolioAttachment(db, {
+    projectId,
+    attachmentType,
+    storagePath: filePath,
+    url: publicUrl,
+    fileName: file.name,
+    fileSize: file.size,
+    mimeType: file.type,
+  }).catch(async (err) => {
     // Clean up uploaded file if DB insert fails
     await adminClient.storage.from('portfolio').remove([filePath])
-    return NextResponse.json({ error: insertError.message }, { status: 500 })
-  }
+    throw err
+  })
 
   return NextResponse.json({ attachment, publicUrl }, { status: 201 })
 }
