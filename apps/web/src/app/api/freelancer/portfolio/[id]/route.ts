@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { deleteFiles } from '@freelancehub/storage'
 import { db } from '@freelancehub/database'
 import {
   getFreelancerByUserId,
@@ -86,19 +86,14 @@ export async function PUT(request: Request, { params }: RouteParams) {
     const filtered = toRemove.filter(a => attachments_to_remove.includes(a.id))
 
     if (filtered.length > 0) {
-      // Delete files from Supabase Storage for image/pdf attachments
-      // Supabase Storage — will be migrated to S3 in Phase 11
+      // Delete files from S3 for image/pdf attachments
+      // storage_path already contains the full S3 key (portfolio/{userId}/{projectId}/{file})
       const storagePaths = filtered
         .filter(a => a.attachment_type !== 'link' && a.storage_path)
         .map(a => a.storage_path as string)
 
       if (storagePaths.length > 0) {
-        const adminClient = createAdminClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL!,
-          process.env.SUPABASE_SERVICE_ROLE_KEY!,
-          { auth: { autoRefreshToken: false, persistSession: false } }
-        )
-        await adminClient.storage.from('portfolio').remove(storagePaths)
+        await deleteFiles({ bucket: 'public', keys: storagePaths })
       }
 
       // Delete attachment records
@@ -131,20 +126,15 @@ export async function DELETE(_request: Request, { params }: RouteParams) {
     return NextResponse.json({ error: 'Project not found' }, { status: 404 })
   }
 
-  // Fetch all file attachments (image/pdf) to delete from storage
+  // Fetch all file attachments (image/pdf) to delete from S3
   const fileAttachments = await getPortfolioAttachments(db, { projectId: id, excludeLinks: true })
 
   if (fileAttachments.length > 0) {
-    // Supabase Storage — will be migrated to S3 in Phase 11
-    const adminClient = createAdminClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      { auth: { autoRefreshToken: false, persistSession: false } }
-    )
+    // storage_path already contains the full S3 key (portfolio/{userId}/{projectId}/{file})
     const storagePaths = fileAttachments
       .map(a => a.storage_path)
       .filter(Boolean) as string[]
-    await adminClient.storage.from('portfolio').remove(storagePaths)
+    await deleteFiles({ bucket: 'public', keys: storagePaths })
   }
 
   // Delete the project — CASCADE will remove attachments automatically

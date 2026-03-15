@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { getPresignedUrl } from '@freelancehub/storage'
 import { getCurrentUser } from '@/lib/auth/session'
 import { db, getUserRole, getKycDocuments } from '@freelancehub/database'
 import type { KycDocumentResult } from '@freelancehub/database'
@@ -24,23 +24,14 @@ export async function GET(
 
   const documents = await getKycDocuments(db, { submissionId: id })
 
-  // Supabase Storage signed URLs — will be migrated to S3 presigned URLs in Phase 11
-  const adminClient = createAdminClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { autoRefreshToken: false, persistSession: false } }
-  )
-
-  // Generate signed URLs (1 hour expiry) for each document
+  // Generate S3 presigned URLs (1 hour expiry) for each document
   const documentsWithUrls: KycDocumentWithSignedUrl[] = await Promise.all(
     documents.map(async (doc) => {
-      const { data: signedData, error: signedError } = await adminClient.storage
-        .from('kyc-documents')
-        .createSignedUrl(doc.storage_path, 3600)
-
-      return {
-        ...doc,
-        signed_url: signedError ? '' : (signedData?.signedUrl || ''),
+      try {
+        const signedUrl = await getPresignedUrl({ bucket: 'private', key: doc.storage_path, expiresIn: 3600 })
+        return { ...doc, signed_url: signedUrl }
+      } catch {
+        return { ...doc, signed_url: '' }
       }
     })
   )

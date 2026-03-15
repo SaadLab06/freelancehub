@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { uploadFile } from '@freelancehub/storage'
 import { getCurrentUser } from '@/lib/auth/session'
 import {
   db,
@@ -50,33 +50,17 @@ export async function POST(request: Request) {
 
   const submissionId = submission.id
 
-  // Supabase Storage — will be migrated to S3 in Phase 11
-  const adminClient = createAdminClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { autoRefreshToken: false, persistSession: false } }
-  )
-
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
-  const storagePath = `${user.id}/${documentType}.${ext}`
+  const key = `kyc/${user.id}/${documentType}.${ext}`
 
-  const arrayBuffer = await file.arrayBuffer()
-  const { error: uploadError } = await adminClient.storage
-    .from('kyc-documents')
-    .upload(storagePath, arrayBuffer, {
-      contentType: file.type,
-      upsert: true,
-    })
-
-  if (uploadError) {
-    return NextResponse.json({ error: uploadError.message }, { status: 500 })
-  }
+  const buffer = Buffer.from(await file.arrayBuffer())
+  await uploadFile({ bucket: 'private', key, body: buffer, contentType: file.type })
 
   // Upsert kyc_documents record via Drizzle (ON CONFLICT submission_id + document_type)
   const document = await upsertKycDocument(db, {
     submissionId,
     documentType: documentType as KycDocumentType,
-    storagePath,
+    storagePath: key,
     fileName: file.name,
     fileSize: file.size,
     mimeType: file.type,
