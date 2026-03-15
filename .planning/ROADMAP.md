@@ -145,7 +145,7 @@ Plans:
 | ~~12. Auth Migration~~ | v2.0 | - | Dropped | 2026-03-15 |
 | ~~13. Authorization Layer~~ | v2.0 | - | Dropped | 2026-03-15 |
 | ~~14. Database Hosting~~ | v2.0 | - | Dropped | 2026-03-15 |
-| 12. Finalize Hybrid Architecture | 2/2 | Complete   | 2026-03-15 | - |
+| 12. Finalize Hybrid Architecture | 2/2 | Complete    | 2026-03-15 | - |
 
 ---
 *Roadmap created: 2026-03-14*

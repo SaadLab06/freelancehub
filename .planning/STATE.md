@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 12 of 12 (Finalize Hybrid Architecture)
-**Current Plan:** 12-02 complete (2/2 plans done — Phase 12 COMPLETE)
+**Current Plan:** Not started
 **Overall progress:** ████████████████████ 100% (M1 18/18 plans, v2.0 Phases 9-12 complete — hybrid architecture finalized)
 **Last activity:** 2026-03-15 — Executed 12-02: Removed stale Auth.js migration comments, documented Meilisearch intentional Supabase usage, verified clean build.
 
