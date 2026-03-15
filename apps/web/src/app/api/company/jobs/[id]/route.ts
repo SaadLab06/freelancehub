@@ -101,13 +101,13 @@ export async function PUT(
   }
 
   // Handle draft -> published transition
-  let published_at = existingJob.published_at
-  if (body.status === 'published' && existingJob.status !== 'published') {
-    published_at = new Date().toISOString()
-  }
-
-  const updatePayload: Partial<JobListing> = {
+  // Use Record<string, unknown> for the update payload sent to Supabase
+  // (Drizzle inferred types differ from Supabase insert types for timestamps/numerics)
+  const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
+  }
+  if (body.status === 'published' && existingJob.status !== 'published') {
+    updatePayload.published_at = new Date().toISOString()
   }
   if (body.title !== undefined) updatePayload.title = body.title
   if (body.description !== undefined) updatePayload.description = body.description
@@ -115,7 +115,6 @@ export async function PUT(
   if (body.status !== undefined) updatePayload.status = body.status
   if (body.skills !== undefined) updatePayload.skills = body.skills
   if (body.country !== undefined) updatePayload.country = body.country
-  if (published_at !== existingJob.published_at) updatePayload.published_at = published_at
   if (body.budget_amount !== undefined) updatePayload.budget_amount = body.budget_amount
   if (body.deadline !== undefined) updatePayload.deadline = body.deadline
   if (body.milestones !== undefined) updatePayload.milestones = body.milestones

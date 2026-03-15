@@ -21,17 +21,19 @@ const STATUS_BADGE: Record<KycStatus, { label: string; className: string }> = {
   more_info_requested: { label: 'More Info Needed', className: 'bg-orange-100 text-orange-700' },
 }
 
-function daysWaiting(submittedAt: string | null): string {
+function daysWaiting(submittedAt: Date | string | null): string {
   if (!submittedAt) return ''
-  const days = Math.floor((Date.now() - new Date(submittedAt).getTime()) / (1000 * 60 * 60 * 24))
+  const date = submittedAt instanceof Date ? submittedAt : new Date(submittedAt)
+  const days = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60 * 24))
   if (days === 0) return 'Today'
   if (days === 1) return '1 day waiting'
   return `${days} days waiting`
 }
 
-function formatDate(dateStr: string | null): string {
+function formatDate(dateStr: Date | string | null): string {
   if (!dateStr) return '—'
-  return new Date(dateStr).toLocaleDateString('fr-FR', {
+  const date = dateStr instanceof Date ? dateStr : new Date(dateStr)
+  return date.toLocaleDateString('fr-FR', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',

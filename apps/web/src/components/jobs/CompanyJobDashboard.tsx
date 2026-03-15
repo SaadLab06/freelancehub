@@ -20,8 +20,10 @@ function jobTypeBadge(type: JobType) {
   return <span className={`inline-block px-2 py-0.5 rounded text-xs font-semibold ${cls}`}>{label}</span>
 }
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+function formatDate(dateStr: Date | string | null) {
+  if (!dateStr) return '—'
+  const date = dateStr instanceof Date ? dateStr : new Date(dateStr)
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 function EmptyState({ tab }: { tab: Tab }) {
@@ -217,13 +219,13 @@ export function CompanyJobDashboard() {
                       <span>{job.screening_questions_count} screening question{job.screening_questions_count > 1 ? 's' : ''}</span>
                     )}
                     {job.job_type === 'fixed_price' && job.budget_amount && (
-                      <span>${job.budget_amount.toLocaleString()} budget</span>
+                      <span>${parseFloat(job.budget_amount).toLocaleString()} budget</span>
                     )}
                     {job.job_type === 'hourly' && job.hourly_rate_min && (
                       <span>${job.hourly_rate_min}–${job.hourly_rate_max}/hr</span>
                     )}
                     {job.job_type === 'monthly_salary' && job.monthly_rate && (
-                      <span>${job.monthly_rate.toLocaleString()}/month</span>
+                      <span>${parseFloat(job.monthly_rate).toLocaleString()}/month</span>
                     )}
                   </div>
                 </div>

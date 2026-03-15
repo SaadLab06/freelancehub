@@ -85,13 +85,16 @@ export default async function FreelancerPublicProfilePage({ params }: Props) {
 // Inline component to avoid another file for this plan's scope
 function FreelancerProfileView({ profile, portfolioProjects }: {
   profile: {
-    full_name: string; username: string; country: string; skills: string[];
-    hourly_rate: number | null; bio: string | null; avatar_url: string | null;
-    availability: string; is_kyc_verified: boolean; created_at: string;
+    full_name: string; username: string; country: string; skills: string[] | null;
+    hourly_rate: string | number | null; bio: string | null; avatar_url: string | null;
+    availability: string | null; is_kyc_verified: boolean | null; created_at: Date | string | null;
   };
   portfolioProjects: ProjectWithAttachments[];
 }) {
-  const joinedYear = new Date(profile.created_at).getFullYear()
+  const created = profile.created_at
+  const joinedYear = created instanceof Date
+    ? created.getFullYear()
+    : created ? new Date(created).getFullYear() : new Date().getFullYear()
 
   return (
     <>
@@ -146,11 +149,11 @@ function FreelancerProfileView({ profile, portfolioProjects }: {
         </div>
 
         {/* Skills */}
-        {profile.skills.length > 0 && (
+        {(profile.skills ?? []).length > 0 && (
           <div className="bg-white rounded-xl shadow-card p-6 mb-6">
             <h2 className="font-bold text-heading mb-4">Skills</h2>
             <div className="flex flex-wrap gap-2">
-              {profile.skills.map(skill => (
+              {(profile.skills ?? []).map(skill => (
                 <span key={skill} className="px-3 py-1.5 bg-neutral-100 text-neutral-700 rounded-full text-sm font-medium">
                   {skill}
                 </span>

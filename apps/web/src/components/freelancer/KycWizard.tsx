@@ -210,7 +210,7 @@ export function KycWizard({ initialSubmission, initialDocuments }: Props) {
               {(submission?.admin_checklist || []).map(item => (
                 <li key={item} className="flex items-center gap-2 text-sm text-amber-700">
                   <span className="w-2 h-2 bg-amber-500 rounded-full flex-shrink-0" />
-                  {CHECKLIST_LABELS[item] || item}
+                  {CHECKLIST_LABELS[item as KycAdminChecklistItem] || item}
                 </li>
               ))}
             </ul>

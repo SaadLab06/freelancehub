@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KycNotification } from '@freelancehub/database'
 
-function timeAgo(dateStr: string): string {
-  const diff = Date.now() - new Date(dateStr).getTime()
+function timeAgo(dateStr: Date | string | null): string {
+  if (!dateStr) return ''
+  const date = dateStr instanceof Date ? dateStr : new Date(dateStr)
+  const diff = Date.now() - date.getTime()
   const minutes = Math.floor(diff / 60_000)
   const hours = Math.floor(diff / 3_600_000)
   const days = Math.floor(diff / 86_400_000)

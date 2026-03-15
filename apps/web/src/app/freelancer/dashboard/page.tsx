@@ -77,7 +77,7 @@ export default async function FreelancerDashboardPage() {
           </div>
           <div className="bg-white rounded-xl shadow-card p-6">
             <p className="text-sm text-neutral-600 font-medium">Skills</p>
-            <p className="text-xl font-bold text-heading mt-2">{profile.skills.length}</p>
+            <p className="text-xl font-bold text-heading mt-2">{(profile.skills ?? []).length}</p>
           </div>
           <div className="bg-white rounded-xl shadow-card p-6">
             <p className="text-sm text-neutral-600 font-medium">Hourly Rate</p>

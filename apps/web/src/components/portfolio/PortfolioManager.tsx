@@ -48,7 +48,7 @@ export default function PortfolioManager({ initialProjects, freelancerSkills }: 
     setFormState({
       title: project.title,
       description: project.description ?? '',
-      skills: project.skills,
+      skills: project.skills ?? [],
     })
     setShowAddForm(false)
     setError(null)
@@ -369,9 +369,9 @@ export default function PortfolioManager({ initialProjects, freelancerSkills }: 
                 </div>
 
                 {/* Skills tags */}
-                {project.skills.length > 0 && (
+                {(project.skills ?? []).length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.skills.map(skill => (
+                    {(project.skills ?? []).map(skill => (
                       <span key={skill} className="px-2.5 py-0.5 bg-neutral-100 text-neutral-600 rounded-full text-xs font-medium">
                         {skill}
                       </span>

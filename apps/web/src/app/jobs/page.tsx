@@ -32,7 +32,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
 
     if (profile !== null) {
       isFreelancer = true
-      isKycVerified = profile.is_kyc_verified
+      isKycVerified = profile.is_kyc_verified ?? false
     }
   }
 

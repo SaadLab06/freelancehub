@@ -151,7 +151,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
     if (profile !== null) {
       isFreelancer = true
-      isKycVerified = profile.is_kyc_verified
+      isKycVerified = profile.is_kyc_verified ?? false
     }
   }
 

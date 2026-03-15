@@ -60,15 +60,15 @@ export default function PortfolioGallery({ projects }: PortfolioGalleryProps) {
               {/* Card footer */}
               <div className="p-3">
                 <h3 className="font-semibold text-heading text-sm truncate">{project.title}</h3>
-                {project.skills.length > 0 && (
+                {(project.skills ?? []).length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1.5">
-                    {project.skills.slice(0, 3).map(skill => (
+                    {(project.skills ?? []).slice(0, 3).map(skill => (
                       <span key={skill} className="px-2 py-0.5 bg-neutral-100 text-neutral-600 rounded-full text-xs">
                         {skill}
                       </span>
                     ))}
-                    {project.skills.length > 3 && (
-                      <span className="px-2 py-0.5 text-neutral-400 text-xs">+{project.skills.length - 3}</span>
+                    {(project.skills ?? []).length > 3 && (
+                      <span className="px-2 py-0.5 text-neutral-400 text-xs">+{(project.skills ?? []).length - 3}</span>
                     )}
                   </div>
                 )}
@@ -90,9 +90,9 @@ export default function PortfolioGallery({ projects }: PortfolioGalleryProps) {
               {expandedProject.description && (
                 <p className="text-neutral-600 mt-2 leading-relaxed">{expandedProject.description}</p>
               )}
-              {expandedProject.skills.length > 0 && (
+              {(expandedProject.skills ?? []).length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-3">
-                  {expandedProject.skills.map(skill => (
+                  {(expandedProject.skills ?? []).map(skill => (
                     <span key={skill} className="px-2.5 py-0.5 bg-neutral-100 text-neutral-600 rounded-full text-sm font-medium">
                       {skill}
                     </span>

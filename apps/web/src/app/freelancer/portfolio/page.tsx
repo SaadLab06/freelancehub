@@ -63,7 +63,7 @@ export default async function FreelancerPortfolioPage() {
       <main className="max-w-5xl mx-auto px-6 py-10">
         <PortfolioManager
           initialProjects={projects ?? []}
-          freelancerSkills={profile.skills}
+          freelancerSkills={profile.skills ?? []}
         />
       </main>
     </div>

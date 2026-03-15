@@ -15,9 +15,9 @@ interface JobDetailProps {
   inline?: boolean
 }
 
-function formatDate(dateString: string | null): string {
+function formatDate(dateString: Date | string | null): string {
   if (!dateString) return ''
-  const date = new Date(dateString)
+  const date = dateString instanceof Date ? dateString : new Date(dateString)
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
@@ -41,7 +41,7 @@ function BudgetSection({ job }: { job: JobListing }) {
         <h3 className="text-sm font-semibold text-heading">Project Details</h3>
         {job.budget_amount && (
           <p className="text-sm text-neutral-700">
-            <span className="font-medium">Budget:</span> ${job.budget_amount.toLocaleString()}
+            <span className="font-medium">Budget:</span> ${parseFloat(job.budget_amount).toLocaleString()}
           </p>
         )}
         {job.deadline && (
@@ -49,7 +49,7 @@ function BudgetSection({ job }: { job: JobListing }) {
             <span className="font-medium">Deadline:</span> {formatDate(job.deadline)}
           </p>
         )}
-        {job.milestones && Array.isArray(job.milestones) && job.milestones.length > 0 && (
+        {Array.isArray(job.milestones) && (job.milestones as { title: string; amount: number }[]).length > 0 && (
           <div>
             <p className="text-sm font-medium text-neutral-700 mb-1">Milestones:</p>
             <ul className="space-y-1">
@@ -100,7 +100,7 @@ function BudgetSection({ job }: { job: JobListing }) {
         <h3 className="text-sm font-semibold text-heading">Salary Details</h3>
         {job.monthly_rate && (
           <p className="text-sm text-neutral-700">
-            <span className="font-medium">Monthly Rate:</span> ${job.monthly_rate.toLocaleString()}/mo
+            <span className="font-medium">Monthly Rate:</span> ${parseFloat(job.monthly_rate).toLocaleString()}/mo
           </p>
         )}
         {job.contract_duration && (

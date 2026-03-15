@@ -19,9 +19,9 @@ interface JobListRowProps {
   initialBookmarked?: boolean
 }
 
-function formatRelativeDate(dateString: string | null): string {
+function formatRelativeDate(dateString: Date | string | null): string {
   if (!dateString) return ''
-  const date = new Date(dateString)
+  const date = dateString instanceof Date ? dateString : new Date(dateString)
   const now = new Date()
   const diffMs = now.getTime() - date.getTime()
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))

@@ -31,7 +31,9 @@ export default async function CompanyPublicProfilePage({ params }: Props) {
 
   if (error || !profile) notFound()
 
-  const joinedYear = new Date(profile.created_at).getFullYear()
+  const joinedYear = profile.created_at instanceof Date
+    ? profile.created_at.getFullYear()
+    : new Date(profile.created_at ?? Date.now()).getFullYear()
 
   return (
     <div className="min-h-screen bg-neutral-50">

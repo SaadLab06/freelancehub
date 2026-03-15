@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
-import type { Database, KycStatus, KycSubmission } from '@freelancehub/database'
+import type { KycStatus, KycSubmission } from '@freelancehub/database'
 
 export type KycSubmissionWithFreelancer = KycSubmission & {
   freelancer: {
@@ -36,7 +36,7 @@ export async function GET(request: Request) {
   const offset = (page - 1) * limit
 
   // Use admin client to bypass RLS for cross-user reads
-  const adminClient = createAdminClient<Database>(
+  const adminClient = createAdminClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { auth: { autoRefreshToken: false, persistSession: false } }

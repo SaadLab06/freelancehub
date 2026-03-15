@@ -209,15 +209,21 @@ export default function JobBoard({ isFreelancer, isKycVerified, initialQuery = '
                       company_slug: '',
                       company_id: '',
                       deadline: null,
-                      milestones: [],
-                      hourly_rate_max: job.hourly_rate_max ?? null,
+                      milestones: [] as unknown,
+                      // SearchHit has numeric rates; JobListing uses string (Drizzle numeric -> string)
+                      budget_amount: job.budget_amount != null ? String(job.budget_amount) : null,
+                      hourly_rate_min: job.hourly_rate_min != null ? String(job.hourly_rate_min) : null,
+                      hourly_rate_max: job.hourly_rate_max != null ? String(job.hourly_rate_max) : null,
+                      monthly_rate: job.monthly_rate != null ? String(job.monthly_rate) : null,
                       hours_per_week: null,
                       estimated_duration: null,
                       contract_duration: null,
                       trial_period_days: null,
                       screening_questions_count: 0,
-                      created_at: job.published_at ?? '',
-                      updated_at: job.published_at ?? '',
+                      // SearchHit has string published_at; JobListing uses Date
+                      published_at: job.published_at ? new Date(job.published_at) : null,
+                      created_at: job.published_at ? new Date(job.published_at) : new Date(),
+                      updated_at: job.published_at ? new Date(job.published_at) : new Date(),
                     }
                 return (
                   <JobListRow
