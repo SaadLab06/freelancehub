@@ -1,182 +1,93 @@
-# Requirements: FreelanceHub
+# Requirements: FreelanceHub — v2.0 Infrastructure Migration
 
-**Defined:** 2026-03-14
+**Defined:** 2026-03-15
 **Core Value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified before they can apply.
 
-## v1 Requirements
+## v2.0 Requirements
+
+Requirements for infrastructure migration. Each maps to roadmap phases.
+
+### Database Layer
+
+- [ ] **DBLR-01**: All 12 database tables are defined as Drizzle ORM schema with type-safe TypeScript inference
+- [ ] **DBLR-02**: All 30+ API routes use Drizzle queries instead of Supabase `.from().select()` calls
+- [ ] **DBLR-03**: Reusable query functions exist in `packages/database/src/queries/` for all major entities
+- [ ] **DBLR-04**: `packages/database` exports Drizzle-inferred types replacing manual TypeScript interfaces
+
+### Storage
+
+- [ ] **STOR-01**: Public file uploads (avatars, logos, portfolio) use AWS S3 with CloudFront CDN URLs
+- [ ] **STOR-02**: Private file uploads (KYC documents) use AWS S3 with presigned URLs for admin access
+- [ ] **STOR-03**: All 5 upload API routes are converted from Supabase Storage to S3
 
 ### Authentication
 
-- [x] **AUTH-01**: User can register as either a Company or Freelancer (role selected at signup)
-- [x] **AUTH-02**: User can log in with email and password
-- [x] **AUTH-03**: User session persists across browser refresh (JWT, 7-day expiry)
-- [x] **AUTH-04**: User can reset password via email link
-- [x] **AUTH-05**: User can log out from any page
+- [ ] **AUTM-01**: Auth.js v5 handles email/password signup and login with bcrypt-hashed passwords
+- [ ] **AUTM-02**: Auth.js v5 handles Google OAuth login with automatic session creation
+- [ ] **AUTM-03**: Sessions are stored in PostgreSQL via Drizzle adapter (not JWT)
+- [ ] **AUTM-04**: Custom signup route handles registration with role assignment (company/freelancer)
+- [ ] **AUTM-05**: Password reset works via verification tokens + Resend email
+- [ ] **AUTM-06**: Middleware enforces role-based route protection without per-request DB queries
 
-### Company Profile
+### Authorization
 
-- [x] **COMP-01**: Company can complete profile (name, SIRET number, industry, description, logo)
-- [x] **COMP-02**: Company profile is publicly visible at `/companies/[slug]`
-- [x] **COMP-03**: Company can post a job offer (fixed-price, hourly, or monthly salary type)
-- [x] **COMP-04**: Company can edit and close job postings
-- [x] **COMP-05**: Company can view all their active and past job postings in a dashboard
+- [ ] **ATHZ-01**: All RLS policies are removed from PostgreSQL (45+ policies disabled)
+- [ ] **ATHZ-02**: Application-layer authorization helpers enforce auth, role, and ownership checks
+- [ ] **ATHZ-03**: Every API route uses explicit authorization guards (no RLS safety net)
 
-### Freelancer Profile
+### Hosting
 
-- [x] **FREE-01**: Freelancer can complete profile (name, country, skills, hourly rate, bio, portfolio)
-- [x] **FREE-02**: Freelancer can upload portfolio samples (images, PDFs, links)
-- [x] **FREE-03**: Freelancer profile is publicly visible at `/freelancers/[username]` (only if KYC verified)
-- [x] **FREE-04**: Freelancer can set availability status (available / not available)
+- [ ] **HOST-01**: Database runs on AWS RDS PostgreSQL in same VPC as ECS Fargate
+- [ ] **HOST-02**: Drizzle Kit manages schema migrations (replacing Supabase CLI)
 
-### KYC Verification
+### Cleanup
 
-- [x] **KYC-01**: Freelancer can initiate KYC by uploading identity documents via a wizard
-- [x] **KYC-02**: KYC documents are stored encrypted (AES-256 at rest in S3 with KMS)
-- [x] **KYC-03**: Admin can review KYC queue: Approve / Reject (with reason) / Request More Info
-- [x] **KYC-04**: Freelancer is notified by email + in-app on KYC status change
-- [x] **KYC-05**: Unverified freelancer sees "Complete KYC to Apply" prompt on every job listing
-- [x] **KYC-06**: KYC is valid for 12 months; freelancer notified 30 days before expiry
-- [x] **KYC-07**: Expired KYC reverts freelancer to Unverified state (cannot apply until renewed)
+- [ ] **CLNP-01**: Zero Supabase imports remain in codebase (`@supabase/ssr`, `@supabase/supabase-js`)
+- [ ] **CLNP-02**: PROJECT.md and CLAUDE.md accurately reflect the post-migration architecture
+- [ ] **CLNP-03**: `pnpm build` succeeds with no Supabase dependencies
 
-### Job Listings
+## Future Requirements
 
-- [x] **JOBS-01**: Company can create a fixed-price job (title, description, budget, milestones, deadline)
-- [x] **JOBS-02**: Company can create an hourly job (title, description, hourly rate range, hrs/week, duration)
-- [x] **JOBS-03**: Company can create a monthly salary job (title, description, monthly rate, duration, trial period)
-- [x] **JOBS-04**: All jobs are publicly browseable by all users (verified and unverified)
-- [x] **JOBS-05**: Company can add up to 5 screening questions to a job posting
-- [x] **JOBS-06**: Job detail page includes Google for Jobs (JobPosting JSON-LD structured data)
+### v1 MVP Continuation (M1 Phases 4-8)
 
-### Search & Discovery
-
-- [x] **SRCH-01**: Freelancer can search and filter jobs (keyword, type, budget, skills, country)
-- [x] **SRCH-02**: Company can search and filter freelancers (skills, availability, experience, rating)
-- [x] **SRCH-03**: Unverified freelancers are invisible in company freelancer search results
-- [x] **SRCH-04**: Freelancer can save/bookmark job listings
-
-### Applications
-
-- [ ] **APPL-01**: Verified freelancer can submit application (cover letter, proposed rate, timeline, portfolio)
-- [ ] **APPL-02**: Freelancer can answer screening questions when applying
-- [ ] **APPL-03**: Company views applications in Kanban (Submitted → Shortlisted → Interview → Hired/Rejected)
-- [ ] **APPL-04**: Company can perform bulk actions (reject all, shortlist multiple)
-- [ ] **APPL-05**: Company can compare applicants side-by-side (skills match %, rate, rating, KYC status)
-- [ ] **APPL-06**: Application analytics per job (total applicants, avg proposed rate, skill distribution)
-
-### Contracts
-
-- [ ] **CONT-01**: Company can create a fixed-price contract with the hired freelancer
-- [ ] **CONT-02**: Company can create an hourly contract with weekly timesheet approval
-- [ ] **CONT-03**: Company can create a monthly salary contract with auto-billing cycle
-- [ ] **CONT-04**: Contract has states: Draft → Active → Paused → Completed → Disputed → Cancelled
-
-### Payments
-
-- [ ] **PAY-01**: Company pays fixed-price project upfront (escrow via Stripe PaymentIntent manual capture)
-- [ ] **PAY-02**: On milestone approval, escrow releases to freelancer (net amount, after 15% fee)
-- [ ] **PAY-03**: Hourly freelancer logs hours daily; weekly timesheet auto-approved after 48h if no dispute
-- [ ] **PAY-04**: Hourly invoice charged to company weekly (hours × rate + 15% fee)
-- [ ] **PAY-05**: Monthly salary auto-charged on billing cycle (rate + 15% fee); pro-rata for partial months
-- [ ] **PAY-06**: Platform commission (15%) automatically split to BDCH Stripe account on every transaction
-- [ ] **PAY-07**: Freelancer can connect Stripe Express account to receive payouts
-
-### Messaging
-
-- [ ] **MSG-01**: Verified freelancer can message a company after submitting an application
-- [ ] **MSG-02**: Company can message shortlisted or hired freelancers
-- [ ] **MSG-03**: Messages are delivered in-app and via email notification if user is offline
-
-### Reviews & Ratings
-
-- [ ] **REV-01**: Both parties can submit a review after contract completion
-- [ ] **REV-02**: Reviews include star rating (1-5) + written feedback
-- [ ] **REV-03**: Reviews are public on freelancer and company profiles
-- [ ] **REV-04**: Freelancer's aggregate rating is visible on their profile and search results
-
-### Admin Dashboard
-
-- [ ] **ADMN-01**: Admin can review and action KYC submissions (Approve/Reject/Request More Info)
-- [ ] **ADMN-02**: Admin can moderate job postings (remove violating posts)
-- [ ] **ADMN-03**: Admin can view commission revenue dashboard (daily/monthly totals)
-- [ ] **ADMN-04**: Admin can manage disputes between company and freelancer
-- [ ] **ADMN-05**: Admin can configure platform settings (commission rate, KYC requirements)
-
-### CRM Integration
-
-- [ ] **CRM-01**: New company registration creates a Bitrix24 Contact + Deal
-- [ ] **CRM-02**: Contract creation syncs to Bitrix24 Deal with amount and type
-- [ ] **CRM-03**: CRM sync failures are retried 3 times with exponential backoff
-
-### Notifications
-
-- [ ] **NOTF-01**: Freelancer receives in-app + email notification on KYC status change
-- [ ] **NOTF-02**: Company receives in-app + email notification when a new application arrives
-- [ ] **NOTF-03**: Both parties notified when a contract state changes
-- [ ] **NOTF-04**: Both parties notified when a payment event occurs (escrow funded, payout sent)
-- [ ] **NOTF-05**: Freelancer receives job alert emails for new matching jobs (if opted in)
-
-### SEO & i18n
-
-- [ ] **SEO-01**: All public pages (jobs, profiles, categories) are SSR with unique meta + OG tags
-- [ ] **SEO-02**: Auto-generated XML sitemap with all public job and profile URLs
-- [ ] **I18N-01**: Full French UI (primary language)
-- [ ] **I18N-02**: Full Arabic RTL UI (secondary language)
-- [ ] **I18N-03**: English UI (tertiary)
-
----
-
-## v2 Requirements
-
-### Mobile App
-- **MOB-01**: React Native app (iOS + Android) for Maghreb mobile-first users
-
-### Real-Time Chat
-- **CHAT-01**: WebSocket-based real-time messaging (Socket.io)
-
-### Advanced Hourly Billing
-- **HRLY-01**: Platform time-tracker integration (screenshots, activity levels)
-
-### Subscription Billing
-- **SUB-01**: Premium company plans (featured job listings, unlimited applications)
-
-### Analytics
-- **ANLX-01**: Freelancer earnings dashboard with historical charts
-- **ANLX-02**: Company hiring analytics (time-to-hire, cost per hire)
-
----
+- **APPL-01 to APPL-06**: Application workflow (paused, resume after migration)
+- **CONT-01 to CONT-04**: Contract management (paused)
+- **PAY-01 to PAY-07**: Stripe Connect payments (paused)
+- **MSG-01 to MSG-03**: Messaging system (paused)
+- **REV-01 to REV-04**: Reviews & ratings (paused)
+- **ADMN-01 to ADMN-05**: Admin dashboard (paused)
+- **CRM-01 to CRM-03**: Bitrix24 CRM (paused)
+- **NOTF-01 to NOTF-05**: Notifications (paused)
+- **SEO-01 to SEO-02, I18N-01 to I18N-03**: SEO & i18n (paused)
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Multi-currency payments | Platform is EUR-only; eliminates exchange rate complexity |
-| Video calls / screen sharing | Not core to marketplace value; use external tools |
-| AI-based freelancer matching | Manual search sufficient for v1; data needed to train models |
-| OAuth social login | Email/password sufficient for v1 |
-| Escrow dispute auto-resolution | Requires human admin review; complex arbitration logic |
-| Freelancer service packages (Fiverr model) | Platform is employer-driven; freelancers don't post services |
-
----
+| Data migration scripts | Test data only — clean start on new DB |
+| Supabase to RDS data transfer | No production users to migrate |
+| NestJS backend setup | Deferred to M1 Phase 4+ (after migration) |
+| Neon dev environment | Nice-to-have, not blocking migration |
+| PgBouncer connection pooling | Not needed until >20 ECS containers |
+| Terraform IaC for RDS | Can be done during HOST-01 or deferred |
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 to AUTH-05 | Phase 1 | Complete |
-| COMP-01 to COMP-02, FREE-01 to FREE-04 | Phase 1 | Pending |
-| KYC-01 to KYC-07 | Phase 2 | Pending |
-| JOBS-01 to JOBS-06, SRCH-01 to SRCH-04 | Phase 3 | Pending |
-| APPL-01 to APPL-06 | Phase 4 | Pending |
-| CONT-01 to CONT-04, PAY-01 to PAY-07 | Phase 5 | Pending |
-| MSG-01 to MSG-03, REV-01 to REV-04 | Phase 6 | Pending |
-| ADMN-01 to ADMN-05, CRM-01 to CRM-03 | Phase 7 | Pending |
-| NOTF-01 to NOTF-05, SEO-01 to I18N-03 | Phase 8 | Pending |
+| DBLR-01, DBLR-04 | Phase 9 | Pending |
+| DBLR-02, DBLR-03 | Phase 10 | Pending |
+| STOR-01, STOR-02, STOR-03 | Phase 11 | Pending |
+| AUTM-01 to AUTM-06 | Phase 12 | Pending |
+| ATHZ-01, ATHZ-02, ATHZ-03 | Phase 13 | Pending |
+| HOST-01, HOST-02 | Phase 14 | Pending |
+| CLNP-01, CLNP-02, CLNP-03 | Phase 15 | Pending |
 
 **Coverage:**
-- v1 requirements: 58 total
-- Mapped to phases: 58
+- v2.0 requirements: 18 total
+- Mapped to phases: 18
 - Unmapped: 0 ✓
 
 ---
-*Requirements defined: 2026-03-14*
-*Last updated: 2026-03-14 after initialization*
+*Requirements defined: 2026-03-15*
+*Last updated: 2026-03-15 after v2.0 milestone definition*
