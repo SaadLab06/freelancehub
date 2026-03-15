@@ -44,5 +44,8 @@ export type {
   KycAdminChecklistItem,
 } from './types'
 
+// Query functions (Drizzle-based, replacing Supabase .from() calls)
+export * from './queries'
+
 // Legacy Supabase client — kept until Phase 10 migrates all routes to Drizzle
 export { createSupabaseClient, createSupabaseAdminClient } from './client'
