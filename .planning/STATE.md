@@ -5,7 +5,7 @@
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** French businesses can reliably hire KYC-verified Maghreb freelancers — every applicant is identity-verified.
-**Current focus:** v2.0 Phase 10 — API Route Migration
+**Current focus:** v2.0 Phase 10 — API Route Migration (Plan 01 complete, Plans 02-04 remaining)
 
 ---
 
@@ -13,9 +13,9 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Milestone:** v2.0 — Infrastructure Migration
 **Phase:** 10 of 15 (API Route Migration)
-**Current Plan:** Planned (4 plans, 2 waves) — ready to execute
-**Overall progress:** █████████████░░░░░░░ 60% (M1 18/18 plans, v2.0 Phase 9 complete, Phase 10 planned)
-**Last activity:** 2026-03-15 — Phase 10 planned (4 plans in 2 waves, verification passed)
+**Current Plan:** 10-01 complete (4 plans total, 2 waves) — Plans 02-04 ready to execute
+**Overall progress:** █████████████░░░░░░░ 62% (M1 18/18 plans, v2.0 Phase 9 complete, Phase 10 Plan 01 complete)
+**Last activity:** 2026-03-15 — Phase 10 Plan 01 complete (auth helper + query infrastructure + 4 routes migrated)
 
 ---
 
@@ -32,7 +32,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 | 7 | Admin & CRM | Admin dashboard, KYC queue, Bitrix24 sync | Paused |
 | 8 | SEO & i18n | SSR optimization, Google for Jobs, FR/AR/EN | Paused |
 | 9 | Drizzle Schema | Drizzle ORM schema + packages/database rewrite | Complete |
-| 10 | API Route Migration | Convert 30+ routes to Drizzle queries | Not started |
+| 10 | API Route Migration | Convert 30+ routes to Drizzle queries | In Progress (1/4 plans) |
 | 11 | Storage Migration | Supabase Storage to AWS S3 | Not started |
 | 12 | Auth Migration | Supabase Auth to Auth.js v5 | Not started |
 | 13 | Authorization Layer | Remove RLS, add app-layer guards | Not started |
@@ -45,6 +45,9 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 
 Recent decisions affecting current work (full log below):
 
+- [10-01]: Auth helper keeps Supabase auth — getCurrentUser() wraps supabase.auth.getUser(), Phase 12 migrates auth
+- [10-01]: searchFreelancers uses sql template literal for @> text[] containment — Drizzle arrayContains targets JSONB not text[]
+- [10-01]: Query function pattern established: functionName(db, TypedInput) returning explicit interfaces, list queries return { data, total, hasMore }
 - [09-04]: Connection test deferred to Phase 10 — pg.Pool client config correct, actual PostgreSQL query requires running instance
 - [09-03]: KycAdminChecklistItem kept as string union — needed for Record<KycAdminChecklistItem, string> UI component pattern
 - [09-03]: Drizzle numeric() returns string | null — consumer code uses parseFloat() at display/compute sites
@@ -118,15 +121,15 @@ None yet.
 
 ## Next Step
 
-Ready to execute Phase 10 (API Route Migration) — 4 plans, 2 waves. `/gsd:execute-phase 10`
+Execute Phase 10 Plan 02 (KYC + jobs routes migration) — Wave 1 continues. `/gsd:execute-phase 10`
 
 ---
 
 ## Last Session
 
-**Stopped at:** Phase 10 planned — ready to execute
+**Stopped at:** Completed 10-01-PLAN.md
 **Timestamp:** 2026-03-15
 
 ---
 *State initialized: 2026-03-14*
-*Last updated: 2026-03-15 (Phase 9 complete — all 12 Drizzle schemas, types, client, verification; pnpm build + type-check pass)*
+*Last updated: 2026-03-15 (Phase 10 Plan 01 complete — auth helper, query infrastructure, 4 routes migrated to Drizzle; pnpm build passes)*
