@@ -1,7 +1,10 @@
 import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import type { FreelancerProfile } from '@freelancehub/database'
+import type { FreelancerProfile, PortfolioProject, PortfolioAttachment } from '@freelancehub/database'
 import type { Metadata } from 'next'
+import PortfolioGallery from '@/components/portfolio/PortfolioGallery'
+
+type ProjectWithAttachments = PortfolioProject & { portfolio_attachments: PortfolioAttachment[] }
 
 interface Props {
   params: Promise<{ username: string }>
@@ -53,26 +56,40 @@ export default async function FreelancerPublicProfilePage({ params }: Props) {
             <strong>KYC Required:</strong> Your profile is private until you complete identity verification. Only you can see this preview.
           </p>
         </div>
-        <FreelancerProfileView profile={profile} isPreview />
+        <FreelancerProfileView profile={profile} portfolioProjects={[]} />
       </div>
     )
   }
 
+  // Fetch portfolio projects with attachments for verified profiles
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const projectQuery = supabase.from('portfolio_projects') as any
+  const { data: portfolioProjects } = await projectQuery
+    .select('*, portfolio_attachments(*)')
+    .eq('freelancer_id', profile.user_id)
+    .order('sort_order', { ascending: true }) as {
+      data: ProjectWithAttachments[] | null
+      error: unknown
+    }
+
   return (
     <div className="min-h-screen bg-neutral-50">
-      <FreelancerProfileView profile={profile} isPreview={false} />
+      <FreelancerProfileView
+        profile={profile}
+        portfolioProjects={portfolioProjects ?? []}
+      />
     </div>
   )
 }
 
 // Inline component to avoid another file for this plan's scope
-function FreelancerProfileView({ profile, isPreview }: {
+function FreelancerProfileView({ profile, portfolioProjects }: {
   profile: {
     full_name: string; username: string; country: string; skills: string[];
     hourly_rate: number | null; bio: string | null; avatar_url: string | null;
     availability: string; is_kyc_verified: boolean; created_at: string;
   };
-  isPreview: boolean;
+  portfolioProjects: ProjectWithAttachments[];
 }) {
   const joinedYear = new Date(profile.created_at).getFullYear()
 
@@ -142,10 +159,10 @@ function FreelancerProfileView({ profile, isPreview }: {
           </div>
         )}
 
-        {/* Portfolio — deferred to Phase 3 per user decision */}
-        {isPreview && (
-          <div className="bg-neutral-100 rounded-xl p-4 text-sm text-neutral-600">
-            Portfolio media uploads (images, PDFs) will be available in a future phase.
+        {/* Portfolio gallery — only shown if freelancer has projects */}
+        {portfolioProjects.length > 0 && (
+          <div className="bg-white rounded-xl shadow-card p-6 mb-6">
+            <PortfolioGallery projects={portfolioProjects} />
           </div>
         )}
       </main>
