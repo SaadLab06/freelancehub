@@ -89,7 +89,11 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
   2. Reusable query functions exist in `packages/database/src/queries/` for users, companies, freelancers, jobs, KYC, portfolio, and bookmarks
   3. Query functions are imported and used by route handlers (not inline raw SQL)
   4. All existing API behavior is preserved (same request/response contracts)
-**Plans**: TBD
+**Plans**: 4 plans
+  - [ ] 10-01-PLAN.md — Auth helper, query infrastructure, profiles + skills + freelancer search migration
+  - [ ] 10-02-PLAN.md — Jobs domain query functions + all job route migrations
+  - [ ] 10-03-PLAN.md — KYC + admin + notifications query functions + route migrations
+  - [ ] 10-04-PLAN.md — Portfolio query functions + portfolio/upload/admin routes + final verification
 
 ### Phase 11: Storage Migration
 **Goal**: All file uploads and downloads use AWS S3 instead of Supabase Storage
@@ -161,7 +165,7 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 | 7. Admin & CRM | M1 | 0/? | Paused | - |
 | 8. SEO & i18n | M1 | 0/? | Paused | - |
 | 9. Drizzle Schema & Database Package | 4/4 | Complete    | 2026-03-15 | 2026-03-15 |
-| 10. API Route Migration | v2.0 | 0/? | Not started | - |
+| 10. API Route Migration | v2.0 | 0/4 | Planning complete | - |
 | 11. Storage Migration | v2.0 | 0/? | Not started | - |
 | 12. Auth Migration | v2.0 | 0/? | Not started | - |
 | 13. Authorization Layer | v2.0 | 0/? | Not started | - |
@@ -170,4 +174,4 @@ Phases 4 (Applications), 5 (Contracts & Payments), 6 (Messaging & Reviews), 7 (A
 
 ---
 *Roadmap created: 2026-03-14*
-*Last updated: 2026-03-15 — Phase 9 complete (all 12 Drizzle schemas, types, client, verification — pnpm build + type-check pass)*
+*Last updated: 2026-03-15 — Phase 10 planned (4 plans, 2 waves: auth helper + profiles, then jobs/KYC/portfolio in parallel)*
